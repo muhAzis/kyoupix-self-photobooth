@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Model untuk merepresentasikan 1 mesin/tablet fisik
+model Booth {
+  id String @id @default(cuid())
+
+  // Kode 8 karakter untuk proses pairing di halaman setup
+  pairCode       String?   @unique
+  pairCodeExpiry DateTime?
+
+  // Status koneksi dan penanda kapan tablet berhasil login
+  isPaired Boolean   @default(false)
+  pairedAt DateTime?
+
+  // Opsional: Untuk mengidentifikasi tablet (misal: "Booth Pintu Masuk Kiri")
+  name String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

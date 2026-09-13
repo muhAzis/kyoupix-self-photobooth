@@ -1,26 +1,459 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Kyoupix design system — palette from the rx78 scheme.
+ * Two full color sets: light (:root) and dark (.dark), exactly as provided.
+ * Dark mode is the default for the kiosk; light is available for the admin panel.
+ */
 
 @theme inline {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-pixel: "Silkscreen", "JetBrains Mono", ui-monospace, monospace;
+
+  --color-twilight-50: var(--color-twilight-50);
+  --color-twilight-100: var(--color-twilight-100);
+  --color-twilight-200: var(--color-twilight-200);
+  --color-twilight-300: var(--color-twilight-300);
+  --color-twilight-400: var(--color-twilight-400);
+  --color-twilight-500: var(--color-twilight-500);
+  --color-twilight-600: var(--color-twilight-600);
+  --color-twilight-700: var(--color-twilight-700);
+  --color-twilight-800: var(--color-twilight-800);
+  --color-twilight-900: var(--color-twilight-900);
+
+  --color-scarlet-50: var(--color-scarlet-50);
+  --color-scarlet-100: var(--color-scarlet-100);
+  --color-scarlet-200: var(--color-scarlet-200);
+  --color-scarlet-300: var(--color-scarlet-300);
+  --color-scarlet-400: var(--color-scarlet-400);
+  --color-scarlet-500: var(--color-scarlet-500);
+  --color-scarlet-600: var(--color-scarlet-600);
+  --color-scarlet-700: var(--color-scarlet-700);
+  --color-scarlet-800: var(--color-scarlet-800);
+  --color-scarlet-900: var(--color-scarlet-900);
+
+  --color-almond-50: var(--color-almond-50);
+  --color-almond-100: var(--color-almond-100);
+  --color-almond-200: var(--color-almond-200);
+  --color-almond-300: var(--color-almond-300);
+  --color-almond-400: var(--color-almond-400);
+  --color-almond-500: var(--color-almond-500);
+  --color-almond-600: var(--color-almond-600);
+  --color-almond-700: var(--color-almond-700);
+  --color-almond-800: var(--color-almond-800);
+  --color-almond-900: var(--color-almond-900);
+
+  --color-teal-50: var(--color-teal-50);
+  --color-teal-100: var(--color-teal-100);
+  --color-teal-200: var(--color-teal-200);
+  --color-teal-300: var(--color-teal-300);
+  --color-teal-400: var(--color-teal-400);
+  --color-teal-500: var(--color-teal-500);
+  --color-teal-600: var(--color-teal-600);
+  --color-teal-700: var(--color-teal-700);
+  --color-teal-800: var(--color-teal-800);
+  --color-teal-900: var(--color-teal-900);
+
+  --color-taupe: var(--color-taupe);
+  --color-snow: var(--color-snow);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Kiosk-specific aliases derived from the palette (blue leads, coral supports). */
+  --color-brand: var(--color-twilight-500);
+  --color-brand-foreground: var(--color-snow);
+  --color-brand-glow: var(--color-twilight-400);
+  --color-violet: var(--color-scarlet-500);
+  --color-violet-glow: var(--color-scarlet-400);
+  --color-surface: var(--card);
+  --color-surface-raised: var(--muted);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --shadow-kiosk: 0 30px 90px -30px color-mix(in oklab, var(--color-twilight-500) 45%, transparent);
+  --shadow-card: 0 20px 60px -25px oklch(0 0 0 / 0.8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ----------------------------- LIGHT THEME ------------------------------ */
+:root {
+  color-scheme: light;
+
+  --color-twilight-50: #f0f1fb;
+  --color-twilight-100: #e1e3f7;
+  --color-twilight-200: #c2c5f0;
+  --color-twilight-300: #a4a7e8;
+  --color-twilight-400: #8588e1;
+  --color-twilight-500: #5254d2;
+  --color-twilight-600: #4244a8;
+  --color-twilight-700: #31327e;
+  --color-twilight-800: #212254;
+  --color-twilight-900: #10112a;
+
+  --color-scarlet-50: #fff2f2;
+  --color-scarlet-100: #ffe3e3;
+  --color-scarlet-200: #ffc2c2;
+  --color-scarlet-300: #ff9e9e;
+  --color-scarlet-400: #ff6d6d;
+  --color-scarlet-500: #d03f3f;
+  --color-scarlet-600: #a62929;
+  --color-scarlet-700: #801f1f;
+  --color-scarlet-800: #661818;
+  --color-scarlet-900: #501212;
+
+  --color-almond-50: #fff6ed;
+  --color-almond-100: #ffe8d0;
+  --color-almond-200: #ffc99a;
+  --color-almond-300: #ffa565;
+  --color-almond-400: #ff7b2e;
+  --color-almond-500: #e8924c;
+  --color-almond-600: #c06825;
+  --color-almond-700: #974f1d;
+  --color-almond-800: #7a3e17;
+  --color-almond-900: #622e10;
+
+  --color-teal-50: #f0fbef;
+  --color-teal-100: #e1f2dc;
+  --color-teal-200: #c2e4d2;
+  --color-teal-300: #a3d6c8;
+  --color-teal-400: #84c8bd;
+  --color-teal-500: #429176;
+  --color-teal-600: #317860;
+  --color-teal-700: #225a47;
+  --color-teal-800: #154234;
+  --color-teal-900: #0c2b21;
+
+  --color-taupe: #453e39;
+  --color-snow: #f6f6f6;
+
+  --radius: 0.625rem;
+
+  --background: oklch(0.975 0.003 62);
+  --foreground: oklch(0.26 0.012 62);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.26 0.012 62);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.26 0.012 62);
+
+  --primary: oklch(0.225 0.009 62);
+  --primary-foreground: oklch(0.97 0.006 30);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.225 0.009 62);
+  --muted: oklch(0.945 0.004 62);
+  --muted-foreground: oklch(0.5 0.012 62);
+  --accent: oklch(0.925 0.006 62);
+  --accent-foreground: oklch(0.28 0.012 62);
+
+  --destructive: oklch(0.55 0.19 25);
+  --destructive-foreground: oklch(0.99 0.006 25);
+  --warning: oklch(0.66 0.13 62);
+  --warning-foreground: oklch(0.99 0.006 62);
+  --info: oklch(0.7 0.11 62);
+  --info-foreground: oklch(0.22 0.03 62);
+  --success: oklch(0.6 0.09 168);
+  --success-foreground: oklch(0.99 0.005 168);
+
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.7 0.012 60);
+
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.26 0.012 62);
+  --sidebar-primary: oklch(0.53 0.19 276);
+  --sidebar-primary-foreground: oklch(0.99 0.004 280);
+  --sidebar-accent: oklch(0.945 0.004 62);
+  --sidebar-accent-foreground: oklch(0.28 0.012 62);
+  --sidebar-border: oklch(0.9 0.005 62);
+  --sidebar-ring: oklch(0.53 0.19 276);
+
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.08);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--primary) 20%, transparent);
+}
+
+/* ------------------------------ DARK THEME ------------------------------ */
+.dark {
+  color-scheme: dark;
+
+  --color-twilight-50:  #F4F4FA;
+  --color-twilight-100: #E9E9F6;
+  --color-twilight-200: #D3D4EE;
+  --color-twilight-300: #BDBEE5;
+  --color-twilight-400: #A7A8DD;
+  --color-twilight-500: #6C6EE5;
+  --color-twilight-600: #5658B7;
+  --color-twilight-700: #414289;
+  --color-twilight-800: #2B2C5C;
+  --color-twilight-900: #16162E;
+
+  --color-scarlet-50:  #FDF2F2;
+  --color-scarlet-100: #FCE4E4;
+  --color-scarlet-200: #F9C9C9;
+  --color-scarlet-300: #F7ADAD;
+  --color-scarlet-400: #F49292;
+  --color-scarlet-500: #F76D6D;
+  --color-scarlet-600: #C55757;
+  --color-scarlet-700: #944141;
+  --color-scarlet-800: #622B2B;
+  --color-scarlet-900: #311616;
+
+  --color-almond-50:  #FFF7F1;
+  --color-almond-100: #FFEFE3;
+  --color-almond-200: #FFDFC7;
+  --color-almond-300: #FFCEAA;
+  --color-almond-400: #FFBC8E;
+  --color-almond-500: #FFB374;
+  --color-almond-600: #CC8F5D;
+  --color-almond-700: #996C46;
+  --color-almond-800: #66482E;
+  --color-almond-900: #332417;
+
+  --color-teal-50: #F0FBEF;
+  --color-teal-100: #E1F2DC;
+  --color-teal-200: #C2E4D2;
+  --color-teal-300: #A3D6C8;
+  --color-teal-400: #84C8BD;
+  --color-teal-500: #68b79a;
+  --color-teal-600: #54917a;
+  --color-teal-700: #406c5b;
+  --color-teal-800: #2a483d;
+  --color-teal-900: #15241e;
+
+  --background: oklch(0.19 0.008 62);
+  --foreground: oklch(0.97 0.006 30);
+
+  --card: oklch(0.225 0.009 62);
+  --card-foreground: oklch(0.97 0.006 30);
+
+  --popover: oklch(0.225 0.009 62);
+  --popover-foreground: oklch(0.97 0.006 30);
+
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.225 0.009 62);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.97 0.006 30);
+  --muted: oklch(0.27 0.01 62);
+  --muted-foreground: oklch(0.7 0.012 60);
+  --accent: oklch(0.3 0.012 62);
+  --accent-foreground: oklch(0.97 0.006 30);
+
+  /* #D03F3F / #F76D6D */
+  --destructive: oklch(0.58 0.185 25);
+  --destructive-foreground: oklch(0.98 0.008 25);
+  /* #E8924C */
+  --warning: oklch(0.74 0.13 62);
+  --warning-foreground: oklch(0.2 0.03 62);
+  /* #FFB374 */
+  --info: oklch(0.82 0.095 62);
+  --info-foreground: oklch(0.2 0.03 62);
+  /* calm teal for healthy states */
+  --success: oklch(0.72 0.09 168);
+  --success-foreground: oklch(0.18 0.03 168);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+
+  --sidebar: oklch(0.165 0.007 62);
+  --sidebar-foreground: oklch(0.97 0.006 30);
+  --sidebar-primary: oklch(0.59 0.185 276);
+  --sidebar-primary-foreground: oklch(0.98 0.005 280);
+  --sidebar-accent: oklch(0.26 0.01 62);
+  --sidebar-accent-foreground: oklch(0.97 0.006 30);
+  --sidebar-border: oklch(0.27 0.01 62);
+  --sidebar-ring: oklch(0.59 0.185 276);
+
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.35);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--primary) 26%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  .card-blur {
+    @apply p-4 bg-card/50 border backdrop-blur-md rounded-2xl;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility text-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+@utility font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.04em;
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility kiosk-grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.05;
+    background-image: radial-gradient(oklch(1 0 0) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+}
+
+@utility text-gradient-brand {
+  background-image: linear-gradient(100deg, var(--color-almond-500), var(--color-brand) 45%, var(--color-scarlet-400));
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-radial {
+  background-image: radial-gradient(var(--tw-gradient-stops));
+}
+
+@keyframes kiosk-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-brand) 55%, transparent);
+  }
+  50% {
+    transform: scale(1.035);
+    box-shadow: 0 0 0 28px color-mix(in oklab, var(--color-brand) 0%, transparent);
+  }
+}
+
+@keyframes kiosk-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -3%, 0) scale(1.06);
+  }
+}
+
+@keyframes kiosk-count {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  25% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes kiosk-flash {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@utility animate-kiosk-pulse {
+  animation: kiosk-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@utility animate-kiosk-float {
+  animation: kiosk-float 12s ease-in-out infinite;
+}
+
+@utility animate-kiosk-count {
+  animation: kiosk-count 1s ease-out forwards;
+}
+
+@utility animate-kiosk-flash {
+  animation: kiosk-flash 0.45s ease-out forwards;
 }
