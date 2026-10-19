@@ -5,7 +5,7 @@ import { cookies } from 'next/headers';
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { pairCode } = body;
+    const { pairCode, deviceInfo } = body;
 
     if (!pairCode || pairCode.length < 6) {
       return NextResponse.json(
@@ -14,7 +14,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // 1. Cari booth yang memiliki pairCode tersebut
     const booth = await prisma.booth.findUnique({
       where: { pairCode }
     });
@@ -33,7 +32,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // 2. (Opsional) Cek apakah kode sudah kedaluwarsa
     if (booth.pairCodeExpiry && new Date() > booth.pairCodeExpiry) {
       return NextResponse.json(
         { error: "Kode pairing sudah kedaluwarsa, minta admin generate ulang" }, 
@@ -47,8 +45,17 @@ export async function POST(request: Request) {
       data: {
         isPaired: true,
         pairedAt: new Date(),
-        // Opsional: Hapus pairCode setelah dipakai agar tidak bisa digunakan ganda
-        // pairCode: null, 
+        pairedDeviceInfo: deviceInfo?? "Unknown Device",
+        status: 'ONLINE',
+      },
+      select: {
+        id: true,
+        pairCode: true,
+        name: true,
+        location: true,
+        licenseType: true,
+        status: true,
+        sessionSequence: true
       }
     });
 
@@ -60,7 +67,8 @@ export async function POST(request: Request) {
       sameSite: 'lax',
       path: '/',
       // maxAge: 60 * 60 * 24 * 365, // Sesi bertahan 1 tahun untuk kiosk
-      maxAge: 60 * 60 * 24 * 1, // Sesi bertahan 1 hari untuk kiosk
+      // maxAge: 60 * 60 * 24 * 1, // Sesi bertahan 1 hari untuk kiosk
+      maxAge: 60 * 60, // Sesi bertahan 1 hari untuk kiosk
     });
 
     // 5. Kembalikan respons sukses ke Client (untuk disimpan di Zustand)
@@ -69,7 +77,12 @@ export async function POST(request: Request) {
       message: "Mesin Kiosk berhasil dipasangkan",
       data: {
         boothId: updatedBooth.id,
-        name: updatedBooth.name
+        pairCode: updatedBooth.pairCode,
+        name: updatedBooth.name,
+        location: updatedBooth.location,
+        licenseType: updatedBooth.licenseType,
+        status: updatedBooth.status,
+        sequence: updatedBooth.sessionSequence
       }
     });
 

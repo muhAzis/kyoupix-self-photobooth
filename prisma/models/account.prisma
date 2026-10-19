@@ -1,0 +1,6 @@
+model Account {
+  id            String         @id @default(cuid())
+  name          String
+  booths        Booth[] // Lisensi mesin yang dimiliki akun ini
+  clientLayouts ClientLayout[] // Layout yang dibuat/disimpan akun ini
+}

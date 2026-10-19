@@ -9,7 +9,36 @@
 * 🟢 You can import this file directly.
 */
 
+export const BoothLicenseType = {
+  LITE: 'LITE',
+  PRO: 'PRO'
+} as const
+
+export type BoothLicenseType = (typeof BoothLicenseType)[keyof typeof BoothLicenseType]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const BoothStatus = {
+  ONLINE: 'ONLINE',
+  OFFLINE: 'OFFLINE',
+  MAINTENANCE: 'MAINTENANCE'
+} as const
+
+export type BoothStatus = (typeof BoothStatus)[keyof typeof BoothStatus]
+
+
+export const ImageType = {
+  RAW: 'RAW',
+  LAYOUT: 'LAYOUT'
+} as const
+
+export type ImageType = (typeof ImageType)[keyof typeof ImageType]
+
+
+export const SessionStatus = {
+  PENDING: 'PENDING',
+  PAID: 'PAID',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type SessionStatus = (typeof SessionStatus)[keyof typeof SessionStatus]

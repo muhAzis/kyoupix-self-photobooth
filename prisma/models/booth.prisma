@@ -1,0 +1,37 @@
+enum BoothLicenseType {
+  LITE
+  PRO
+}
+
+enum BoothStatus {
+  ONLINE
+  OFFLINE
+  MAINTENANCE
+}
+
+model Booth {
+  id               String            @id @default(cuid())
+  pairCode         String?           @unique
+  pairCodeExpiry   DateTime?
+  isPaired         Boolean           @default(false)
+  pairedAt         DateTime?
+  pairedDeviceInfo String?
+  // 
+  name             String?
+  location         String?
+  licenseType      BoothLicenseType? @default(LITE)
+  status           BoothStatus       @default(OFFLINE)
+  // 
+  sessionSequence  Int               @default(0)
+  lastPingAt       DateTime?
+  //
+  accountId        String?
+  account          Account?          @relation(fields: [accountId], references: [id])
+  // 
+  clientLayouts    ClientLayout[]
+  // 
+  sessions         Session[]
+  // 
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+}

@@ -2,20 +2,30 @@ import DialogCore from "@/components/core/Dialog";
 import Icon from "@/components/core/Icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { toast } from "@/components/ui/toast";
+import apiClient from "@/lib/axios";
+import { useBoothStore } from "@/stores/booth.store";
+import { useMutation } from "@tanstack/react-query";
 import { cn } from "cn";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const BoothSettingDialog = () => {
   const [open, setOpen] = useState(false);
   // const videoDeviceId = null;
   // const setVideoDevice = (id) => set({ videoDeviceId: id });
-  const [videoDeviceId, setVideoDeviceId] = useState<string | null>(null);
+  // const [videoDeviceId, setVideoDeviceId] = useState<string | null>(null);
+  const { setCamera, cameraId } = useBoothStore();
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const [cameras, setCameras] = useState<MediaDeviceInfo[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
+
+  console.log({cameras})
+  
+  const router = useRouter();
 
   const stop = () => {
     streamRef.current?.getTracks().forEach((t) => t.stop());
@@ -43,14 +53,17 @@ const BoothSettingDialog = () => {
   };
 
   useEffect(() => {
-    if (open) void start(videoDeviceId);
+    if (open) void start(cameraId);
     else stop();
     return stop;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   const pick = (id: string) => {
-    setVideoDeviceId(id);
+    // setVideoDeviceId(id);
+    setCamera({
+      cameraId: id
+    })
     void start(id);
   };
   
@@ -61,6 +74,27 @@ const BoothSettingDialog = () => {
     { label: "Lisensi", value: "Lite — tablet + thermal printer" },
     { label: "Status", value: <p className="text-twilight-500">Online · ready for guests</p> },
   ]
+
+  const endBooth = useMutation({
+    mutationKey: ["end-booth"],
+    mutationFn: async () => {
+      const res = await apiClient.post("/kiosk/auth/logout");
+      const data = res.data;
+
+      return data;
+    },
+    onSuccess: () => {
+      toast.add({
+        type: "success",
+        description: "Berhasil mengakhiri sesi booth."
+      });
+      router.replace("/kiosk");
+    },
+  });
+
+  const handleEndBooth = async () => {
+    endBooth.mutateAsync();
+  }
   
   return (
     <DialogCore
@@ -69,7 +103,6 @@ const BoothSettingDialog = () => {
       size="3xl"
       title="Pengaturan Booth"
       description="Pilih kamera yang ingin digunakan dan review detail booth ini."
-      // contentClassName="absolute right-4 top-4"
       opener={{
         variant: "blur",
         className: "absolute right-4 top-4",
@@ -78,7 +111,7 @@ const BoothSettingDialog = () => {
             <Icon icon="LuSettings" />
             Booth Settings
           </>
-        )
+        ),
       }}
       content={
         <div className="grid grid-cols-1 md:grid-cols-7 gap-4">
@@ -93,7 +126,7 @@ const BoothSettingDialog = () => {
                 autoPlay
                 playsInline
                 muted
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover scale-x-[-1]"
               />
               {error
               ? <div className="absolute flex flex-col inset-0 h-full p-4 gap-2 text-center text-muted-foreground items-center justify-center">
@@ -115,7 +148,7 @@ const BoothSettingDialog = () => {
             {cameras?.length > 0
             ? <div className="space-y-2">
                 {cameras.map((cam, idx) => {
-                  const active = (videoDeviceId ?? cameras[0]?.deviceId) === cam.deviceId;
+                  const active = (cameraId ?? cameras[0]?.deviceId) === cam.deviceId;
                   return (
                     <div
                       key={cam.deviceId || idx}
@@ -151,6 +184,10 @@ const BoothSettingDialog = () => {
                 </div>
               ))}
             </div>
+            <Button variant="destructive" onClick={handleEndBooth}>
+              <Icon icon={endBooth.isPending ? "LuLoaderCircle" : "LuLogOut"} className={endBooth.isPending ? "animate-spin" : ""} />
+              Tutup Booth
+            </Button>
           </div>
         </div>
       }

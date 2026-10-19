@@ -51,7 +51,12 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Booth: 'Booth'
+  Account: 'Account',
+  Booth: 'Booth',
+  Image: 'Image',
+  ClientLayout: 'ClientLayout',
+  LayoutTemplate: 'LayoutTemplate',
+  Session: 'Session'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -70,18 +75,87 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const AccountScalarFieldEnum = {
+  id: 'id',
+  name: 'name'
+} as const
+
+export type AccountScalarFieldEnum = (typeof AccountScalarFieldEnum)[keyof typeof AccountScalarFieldEnum]
+
+
 export const BoothScalarFieldEnum = {
   id: 'id',
   pairCode: 'pairCode',
   pairCodeExpiry: 'pairCodeExpiry',
   isPaired: 'isPaired',
   pairedAt: 'pairedAt',
+  pairedDeviceInfo: 'pairedDeviceInfo',
   name: 'name',
+  location: 'location',
+  licenseType: 'licenseType',
+  status: 'status',
+  sessionSequence: 'sessionSequence',
+  lastPingAt: 'lastPingAt',
+  accountId: 'accountId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type BoothScalarFieldEnum = (typeof BoothScalarFieldEnum)[keyof typeof BoothScalarFieldEnum]
+
+
+export const ImageScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  url: 'url',
+  imgType: 'imgType',
+  createdAt: 'createdAt'
+} as const
+
+export type ImageScalarFieldEnum = (typeof ImageScalarFieldEnum)[keyof typeof ImageScalarFieldEnum]
+
+
+export const ClientLayoutScalarFieldEnum = {
+  id: 'id',
+  accountId: 'accountId',
+  templateId: 'templateId',
+  name: 'name',
+  price: 'price',
+  isActive: 'isActive',
+  customOverlayUrl: 'customOverlayUrl',
+  customElements: 'customElements'
+} as const
+
+export type ClientLayoutScalarFieldEnum = (typeof ClientLayoutScalarFieldEnum)[keyof typeof ClientLayoutScalarFieldEnum]
+
+
+export const LayoutTemplateScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  photoCount: 'photoCount',
+  baseOverlayUrl: 'baseOverlayUrl',
+  baseElements: 'baseElements'
+} as const
+
+export type LayoutTemplateScalarFieldEnum = (typeof LayoutTemplateScalarFieldEnum)[keyof typeof LayoutTemplateScalarFieldEnum]
+
+
+export const SessionScalarFieldEnum = {
+  id: 'id',
+  boothId: 'boothId',
+  status: 'status',
+  currentStep: 'currentStep',
+  clientLayoutId: 'clientLayoutId',
+  paymentId: 'paymentId',
+  price: 'price',
+  sessionStart: 'sessionStart',
+  sessionEnd: 'sessionEnd',
+  qrisExpiredAt: 'qrisExpiredAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -90,6 +164,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -106,4 +188,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

@@ -10,6 +10,7 @@ import promo4 from "@/public/images/promo-4.jpg"
 import { useEffect, useState } from "react"
 import { toast } from "@/components/ui/toast";
 import BoothSettingDialog from "./BoothSettingDialog";
+import { useRouter } from "next/navigation";
 
 interface T_AttractScreenView {
   // name: string;
@@ -39,6 +40,7 @@ const SLIDES = [
 ];
 
 const AttractScreenView = ({ }: T_AttractScreenView) => {
+  const router = useRouter();
   const [index, setIndex] = useState(0);
   const slide = SLIDES[index]!;
 
@@ -47,16 +49,22 @@ const AttractScreenView = ({ }: T_AttractScreenView) => {
     return () => clearInterval(timer);
   }, []);
 
-  const handleClick = () => {
+  const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.stopPropagation();
     // toast.add({
     //   title: "Tap detected",
     //   description: "Tap detected",
     //   type: "success",
     // })
+
+    // const code = JSON.parse(localStorage.getItem('kyoupix-booth-storage') ?? "")?.state?.paircode ?? "ADAWEFFF";
+    const session = "ajlksdni2312enioqdn2easdqwe";
+    // console.log("clicked", code, session)
+    router.push(`/kiosk/${session}/${session}`);
   }
   
   return (
-    <div className="relative grid w-full h-full text-center place-content-center cursor-pointer" onClick={handleClick}>
+    <div className="relative grid w-full h-full text-center place-content-center">
       <div aria-hidden className="absolute pointer-events-none inset-0 z-0 overflow-hidden">
         {SLIDES.map((s, i) => (
           <img
@@ -88,7 +96,7 @@ const AttractScreenView = ({ }: T_AttractScreenView) => {
 
         <div className="relative flex items-center justify-center">
           <span className="animate-kiosk-pulse absolute size-40 rounded-full bg-brand/25 blur-2xl md:size-52" />
-          <div className="animate-kiosk-pulse relative flex size-32 flex-col items-center justify-center gap-1 rounded-full border-2 border-brand/70 bg-brand/15 backdrop-blur md:size-40">
+          <div className="animate-kiosk-pulse relative flex size-32 flex-col items-center justify-center gap-1 rounded-full border-2 border-brand/70 bg-brand/15 hover:bg-brand/30 backdrop-blur md:size-40 cursor-pointer transition-all" onClick={handleClick}>
             <Icon icon="LuHand" className="text-brand-glow" size={40} />
             <span className="font-pixel text-[10px] uppercase tracking-[0.2em] text-foreground/80">
               tap

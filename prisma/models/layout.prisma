@@ -1,0 +1,9 @@
+model LayoutTemplate {
+  id             String  @id @default(cuid())
+  name           String // misal: "Strip 2x6 Classic"
+  photoCount     Int
+  baseOverlayUrl String? // Desain default Superadmin
+  baseElements   Json? // Koordinat dan teks default (JSON)
+
+  clientLayouts ClientLayout[]
+}

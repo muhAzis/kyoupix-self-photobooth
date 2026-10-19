@@ -1,0 +1,20 @@
+model ClientLayout {
+  id        String  @id @default(cuid())
+  accountId String
+  account   Account @relation(fields: [accountId], references: [id])
+
+  templateId String
+  template   LayoutTemplate @relation(fields: [templateId], references: [id])
+
+  name     String // misal: "Frame Wedding Budi 2x6"
+  price    Int // Harga yang dipatok client (misal: 40000)
+  isActive Boolean @default(true) // Toggle aktif/non-aktif
+
+  // Hasil kustomisasi Klien
+  customOverlayUrl String? // Frame baru jika client upload sendiri
+  customElements   Json? // Teks dinamis yang sudah diubah client
+
+  // Distribusi ke Kiosk
+  booths   Booth[] // Relasi Many-to-Many: Layout ini aktif di Booth mana saja?
+  sessions Session[]
+}

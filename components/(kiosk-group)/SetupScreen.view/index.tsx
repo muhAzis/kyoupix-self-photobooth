@@ -15,14 +15,33 @@ import { cn } from "cn";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useBoothStore } from "@/stores/booth.store";
+import { UAParser } from "ua-parser-js";
+import { useKioskSystemStore } from "@/stores/session.store";
 
 type Status = "idle" | "checking" | "ok" | "invalid";
 
 const SetupScreenView = () => {
   const router = useRouter();
-  const { setBoothData } = useBoothStore();
+  const {
+    setPairedBooth,
+    boothId,
+    pairCode,
+    name,
+    location,
+    licenseType,
+    isPaired,
+    sequence,
+  } = useBoothStore();
   const [code, setCode] = useState<string>("");
   const [status, setStatus] = useState<Status>("idle");
+
+  console.log({boothId,
+    pairCode,
+    name,
+    location,
+    licenseType,
+    isPaired,
+    sequence});
 
   const checkCode = useMutation({
     mutationKey: ["setup-code", code],
@@ -30,6 +49,7 @@ const SetupScreenView = () => {
       setStatus("checking");
       const res = await apiClient.post(`/kiosk/auth/pair`, {
         pairCode: code,
+        deviceInfo: await getDeviceModel()
       });
       const data = res.data;
       return data;
@@ -46,13 +66,19 @@ const SetupScreenView = () => {
       // return { success: true };
     },
     onSuccess: async (res) => {
+      const data = res.data;
       setStatus("ok");
-      setBoothData({
-        boothId: res.data.boothId,
-        name: res.data.name,
-      })
+      setPairedBooth({
+        boothId: data.boothId,
+        pairCode: data.pairCode,
+        name: data.name,
+        location: data.location,
+        licenseType: data.licenseType,
+        status: data.status,
+        sequence: data.sequence,
+      });
       await new Promise((resolve) => setTimeout(resolve, 2000));
-      // router.replace(`/kiosk/${code}`);
+      router.replace(`/kiosk/${code}`);
     },
     onError: () => {
       setStatus("invalid");
@@ -61,6 +87,15 @@ const SetupScreenView = () => {
 
   const handleCheckCode = async () => {
     await checkCode.mutateAsync();
+  }
+
+  async function getDeviceModel() {
+    // Cek apakah browser mendukung Client Hints API
+    if (navigator.userAgent) {
+      const parser = new UAParser(navigator.userAgent);
+      return `${parser.getOS().name} • ${parser.getBrowser().name} v${parser.getBrowser().version}`
+    }
+    return null;
   }
   
   return (

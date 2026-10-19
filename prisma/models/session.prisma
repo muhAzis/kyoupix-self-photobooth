@@ -1,0 +1,32 @@
+// prisma/schema/session.prisma
+
+enum SessionStatus {
+  PENDING
+  PAID
+  COMPLETED
+  CANCELLED
+}
+
+model Session {
+  id             String        @id @default(cuid())
+  // 
+  boothId        String
+  booth          Booth         @relation(fields: [boothId], references: [id])
+  // 
+  status         SessionStatus @default(PENDING)
+  currentStep    Int           @default(1)
+  // 
+  clientLayoutId String?
+  clientLayout   ClientLayout? @relation(fields: [clientLayoutId], references: [id])
+  paymentId      String?       @unique
+  price          Decimal       @default(0)
+  // 
+  sessionStart   DateTime?
+  sessionEnd     DateTime?
+  qrisExpiredAt  DateTime?
+  // 
+  images         Image[]
+  // 
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}

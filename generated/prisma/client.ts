@@ -31,8 +31,8 @@ export * from "./enums"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Booths
- * const booths = await prisma.booth.findMany()
+ * // Fetch zero or more Accounts
+ * const accounts = await prisma.account.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -42,7 +42,32 @@ export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts exten
 export { Prisma }
 
 /**
+ * Model Account
+ * 
+ */
+export type Account = Prisma.AccountModel
+/**
  * Model Booth
  * 
  */
 export type Booth = Prisma.BoothModel
+/**
+ * Model Image
+ * 
+ */
+export type Image = Prisma.ImageModel
+/**
+ * Model ClientLayout
+ * 
+ */
+export type ClientLayout = Prisma.ClientLayoutModel
+/**
+ * Model LayoutTemplate
+ * 
+ */
+export type LayoutTemplate = Prisma.LayoutTemplateModel
+/**
+ * Model Session
+ * 
+ */
+export type Session = Prisma.SessionModel
