@@ -23,19 +23,29 @@ const silkscreen = Silkscreen({
 });
 
 export const metadata: Metadata = {
-  title: "Kyoupix | Self Photobooth",
+  title: {
+    template: "%s | Kyoupix",
+    default: "Kyoupix | Self Photobooth",
+  },
   description: "Your go-to self-service photobooth experience",
+  icons: {
+    icon: "/favicon.ico?v=3",
+    apple: "/favicon.ico?v=3"
+  }
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${silkscreen.variable} dark h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${silkscreen.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <Providers>{children}</Providers>
-        <Toaster />
+        <Providers>
+          {children}
+          <Toaster />
+        </Providers>
       </body>
     </html>
   );

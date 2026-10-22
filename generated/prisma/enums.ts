@@ -42,3 +42,11 @@ export const SessionStatus = {
 } as const
 
 export type SessionStatus = (typeof SessionStatus)[keyof typeof SessionStatus]
+
+
+export const UserRole = {
+  SUPERADMIN: 'SUPERADMIN',
+  TENANT: 'TENANT'
+} as const
+
+export type UserRole = (typeof UserRole)[keyof typeof UserRole]

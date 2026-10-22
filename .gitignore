@@ -12,6 +12,7 @@
 
 # testing
 /coverage
+/app/api/init-db
 
 # next.js
 /.next/

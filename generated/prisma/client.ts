@@ -71,3 +71,8 @@ export type LayoutTemplate = Prisma.LayoutTemplateModel
  * 
  */
 export type Session = Prisma.SessionModel
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel

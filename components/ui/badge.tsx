@@ -22,6 +22,7 @@ const badgeVariants = cva(
         blur_bright: "px-4 py-2 text-foreground font-pixel uppercase tracking-widest bg-foreground/1 border backdrop-blur-lg",
         kiosk: "px-3 py-1 text-sm bg-background/40 border backdrop-blur-lg",
         kiosk_primary: "px-3 py-1 text-sm text-primary bg-twilight-500 border backdrop-blur-lg",
+        admin_primary: "px-3 py-1 text-sm text-foreground bg-background"
       },
     },
     defaultVariants: {

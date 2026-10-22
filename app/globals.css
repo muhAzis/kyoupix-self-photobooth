@@ -15,6 +15,9 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-pixel: "Silkscreen", "JetBrains Mono", ui-monospace, monospace;
 
+  --color-autofill-bg: var(--autofill-bg);
+  --color-autofill-text: var(--autofill-text);
+
   --color-twilight-50: var(--color-twilight-50);
   --color-twilight-100: var(--color-twilight-100);
   --color-twilight-200: var(--color-twilight-200);
@@ -127,6 +130,9 @@
 :root {
   color-scheme: light;
 
+  --autofill-bg: var(--color-twilight-50);
+  --autofill-text: var(--color-twilight-500);
+
   --color-twilight-50: #f0f1fb;
   --color-twilight-100: #e1e3f7;
   --color-twilight-200: #c2c5f0;
@@ -176,7 +182,8 @@
 
   --radius: 0.625rem;
 
-  --background: oklch(0.975 0.003 62);
+  /* --background: oklch(0.975 0.003 62); */
+  --background: oklch(0.975 0.004 264);
   --foreground: oklch(0.26 0.012 62);
 
   --card: oklch(1 0 0);
@@ -189,7 +196,8 @@
   --primary-foreground: oklch(0.97 0.006 30);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.225 0.009 62);
-  --muted: oklch(0.945 0.004 62);
+  /* --muted: oklch(0.945 0.004 62); */
+  --muted: oklch(0.95 0.004 264);
   --muted-foreground: oklch(0.5 0.012 62);
   --accent: oklch(0.925 0.006 62);
   --accent-foreground: oklch(0.28 0.012 62);
@@ -203,7 +211,8 @@
   --success: oklch(0.6 0.09 168);
   --success-foreground: oklch(0.99 0.005 168);
 
-  --border: oklch(0.922 0 0);
+  /* --border: oklch(0.922 0 0); */
+  --border: oklch(0.92 0.004 264);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.7 0.012 60);
 
@@ -229,6 +238,9 @@
 /* ------------------------------ DARK THEME ------------------------------ */
 .dark {
   color-scheme: dark;
+
+  --autofill-bg: rgb(36, 36, 61);
+  --autofill-text: var(--color-twilight-300);
 
   --color-twilight-50:  #F4F4FA;
   --color-twilight-100: #E9E9F6;
@@ -456,4 +468,15 @@
 
 @utility animate-kiosk-flash {
   animation: kiosk-flash 0.45s ease-out forwards;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px var(--color-autofill-bg) inset !important;
+    
+    -webkit-text-fill-color: var(--color-autofill-text) !important;
+    
+    transition: background-color 5000s ease-in-out 0s;
 }

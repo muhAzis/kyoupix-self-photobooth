@@ -1,0 +1,23 @@
+model User {
+  id           String @id @default(uuid())
+  email        String @unique
+  passwordHash String // Simpan password yang sudah di-hash (misal menggunakan bcrypt)
+
+  // Profil Personal & Bisnis
+  name  String
+  // companyName String? // Nama bisnis klien (contoh: "Kedai Kopi Senja")
+  phone String? // Penting untuk kontak penagihan/support B2B
+
+  // Otorisasi & Status
+  role     UserRole @default(TENANT)
+  isActive Boolean  @default(true) // Switch untuk memblokir akun jika klien telat bayar langganan SaaS
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // --- Relasi ke Tabel Lain (Dipersiapkan untuk nanti) ---
+  // booths        Booth[]     // 1 Akun bisa memiliki banyak Mesin Booth
+  // layouts       Layout[]    // Layout khusus yang hanya dimiliki oleh akun ini
+  // transactions  Transaction[] 
+}
