@@ -480,3 +480,94 @@ input:-webkit-autofill:active {
     
     transition: background-color 5000s ease-in-out 0s;
 }
+
+/* Admin-only theme: never changes the fullscreen kiosk palette. */
+.admin-app {
+  color-scheme: light;
+  --background: oklch(0.975 0.004 264);
+  --foreground: oklch(0.25 0.008 60);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --muted: oklch(0.95 0.004 264);
+  --muted-foreground: oklch(0.54 0.01 60);
+  --accent: color-mix(in oklab, var(--primary) 8%, var(--card));
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.92 0.004 264);
+  --input: var(--border);
+  --primary: oklch(0.51 0.19 279);
+  --primary-foreground: oklch(1 0 0);
+  --ring: var(--primary);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: color-mix(in oklab, var(--primary) 10%, var(--card));
+  --sidebar-accent-foreground: var(--primary);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --success: oklch(0.48 0.1 166);
+  --warning: oklch(0.58 0.12 65);
+  --destructive: oklch(0.56 0.19 25);
+  --admin-indigo: var(--color-twilight-500);
+  --admin-teal: var(--color-teal-500);
+  --admin-ink: var(--color-taupe);
+  --admin-on-ink: oklch(0.99 0 0);
+  --admin-gradient: linear-gradient(125deg, var(--primary), var(--color-twilight-400));
+  --admin-soft-gradient: linear-gradient(135deg, var(--card) 35%, color-mix(in oklab, var(--primary) 12%, var(--card)));
+  --admin-shadow: 0 6px 28px -18px oklch(0.35 0.02 50 / 0.16);
+  --shadow-soft: var(--admin-shadow);
+  background: var(--background);
+  color: var(--foreground);
+  letter-spacing: 0;
+}
+.admin-app.admin-dark {
+  color-scheme: dark;
+  --primary: var(--color-twilight-500);
+  --background: oklch(0.19 0.008 62);
+  --foreground: oklch(0.96 0.004 60);
+  --card: oklch(0.24 0.008 62);
+  --muted: oklch(0.29 0.008 62);
+  --muted-foreground: oklch(0.72 0.008 62);
+  --accent: color-mix(in oklab, var(--primary) 12%, var(--card));
+  --border: oklch(1 0 0 / 0.09);
+  --sidebar-accent: color-mix(in oklab, var(--primary) 15%, var(--card));
+  --sidebar-accent-foreground: var(--color-twilight-300);
+  --success: oklch(0.75 0.1 166);
+  --warning: oklch(0.8 0.12 65);
+  --destructive: oklch(0.75 0.15 25);
+}
+.admin-app [data-sidebar="sidebar"] { border-radius: 24px; border: none; box-shadow: var(--admin-shadow); }
+.admin-app [data-sidebar="menu-button"] { border-radius: 999px; height: 42px; padding-inline: 14px; }
+.admin-app [data-sidebar="menu-button"][data-active="true"] { background: var(--admin-gradient); color: var(--primary-foreground); }
+.admin-app [data-collapsible="icon"] [data-sidebar="menu-button"] { padding: 8px; }
+.admin-panel { background: var(--card); border-radius: 24px; box-shadow: var(--admin-shadow); }
+.admin-gradient { background: var(--admin-gradient); color: var(--primary-foreground); }
+.admin-soft-gradient { background: var(--admin-soft-gradient); }
+.admin-brand {
+  background:
+    radial-gradient(42rem 42rem at 8% 2%, color-mix(in oklab, var(--color-almond-400) 36%, transparent), transparent 64%),
+    radial-gradient(38rem 38rem at 94% 16%, color-mix(in oklab, var(--primary) 26%, transparent), transparent 64%),
+    radial-gradient(34rem 34rem at 84% 98%, color-mix(in oklab, var(--admin-teal) 30%, transparent), transparent 60%),
+    radial-gradient(26rem 26rem at 26% 92%, color-mix(in oklab, var(--color-scarlet-400) 16%, transparent), transparent 62%),
+    linear-gradient(160deg, color-mix(in oklab, var(--primary) 12%, var(--card)), var(--card) 58%);
+}
+.admin-chart-primary { fill: var(--primary); }
+.admin-chart-teal { fill: var(--admin-teal); }
+.admin-chart-indigo { fill: var(--admin-indigo); }
+.admin-chart-ink { fill: var(--admin-ink); }
+.admin-chart-track { fill: var(--muted); }
+.admin-chart-grid { stroke: var(--border); stroke-dasharray: 4 6; }
+.admin-chart-label { fill: var(--muted-foreground); font-size: 11px; font-family: var(--font-sans); }
+.admin-gauge { background: conic-gradient(from 270deg at 50% 100%, var(--primary) 0deg 67deg, var(--color-almond-500) 67deg 126deg, var(--muted) 126deg 164deg, var(--admin-teal) 164deg 180deg, transparent 180deg); border-radius: 200px 200px 0 0; }
+.admin-gauge::after { content: ""; position: absolute; inset: 29px 29px 0; background: var(--card); border-radius: inherit; }
+
+@theme inline {
+  --color-admin-teal: var(--admin-teal);
+  --color-admin-indigo: var(--admin-indigo);
+  --color-admin-ink: var(--admin-ink);
+  --color-admin-on-ink: var(--admin-on-ink);
+}

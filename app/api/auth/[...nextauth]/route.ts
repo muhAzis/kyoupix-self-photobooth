@@ -22,16 +22,19 @@ export const authOptions: NextAuthOptions = {
         }
       })
 
-      if (!user) return null;
+      if (!user) {
+        throw new Error("Invalid email or password");
+      };
 
       const passwordMatch = await bcrypt.compare(
         credentials?.password || "",
         user.passwordHash
       );
       
-      if (!passwordMatch) return null;
+      if (!passwordMatch) {
+        throw new Error("Invalid email or password");
+      };
 
-      // return user;
       return {
         id: user.id,
         name: user.name,
@@ -43,10 +46,10 @@ export const authOptions: NextAuthOptions = {
   ],
   session: {
     strategy: "jwt",
-    maxAge: 60
+    maxAge: (60 * 60 * 12) * 1
   },
   jwt: {
-    maxAge: 60
+    maxAge: (60 * 60 * 12) * 1
   },
   callbacks: {
     async jwt({ token, user }: { token: any, user: any }) {
