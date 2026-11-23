@@ -1,5 +1,6 @@
 'use client';
 
+import { Toaster } from '@/components/ui/toast';
 import {
   QueryClient,
   QueryClientProvider,
@@ -13,6 +14,7 @@ const Providers = ({ children }: { children: React.ReactNode }) => {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider attribute="class" enableSystem>
         {children}
+        <Toaster />
       </ThemeProvider>
     </QueryClientProvider>
   );

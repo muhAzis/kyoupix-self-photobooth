@@ -29,7 +29,7 @@ const PageTemplate = ({ children }: T_PageTemplate) => {
   
   return (
     <div className="flex w-full h-full overflow-hidden">
-      <div className="relative flex-1 overflow-hidden">
+      <div className="hidden lg:block relative flex-1 overflow-hidden">
         <div className="animate-kiosk-float absolute left-0 top-0 translate-[-40%] w-[70%] aspect-square rounded-full transition-all duration-1000 bg-almond-500/50" />
         <div className="animate-kiosk-float absolute right-0 top-0 translate-x-[50%] w-[60%] aspect-square rounded-full transition-all duration-1000 bg-twilight-500/50" />
         <div className="animate-kiosk-float absolute right-0 bottom-0 translate-[10%] w-[50%] aspect-square rounded-full transition-all duration-1000 bg-teal-500/50" />

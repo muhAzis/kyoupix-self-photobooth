@@ -51,7 +51,6 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Account: 'Account',
   Booth: 'Booth',
   Image: 'Image',
   ClientLayout: 'ClientLayout',
@@ -76,14 +75,6 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const AccountScalarFieldEnum = {
-  id: 'id',
-  name: 'name'
-} as const
-
-export type AccountScalarFieldEnum = (typeof AccountScalarFieldEnum)[keyof typeof AccountScalarFieldEnum]
-
-
 export const BoothScalarFieldEnum = {
   id: 'id',
   pairCode: 'pairCode',
@@ -91,15 +82,17 @@ export const BoothScalarFieldEnum = {
   isPaired: 'isPaired',
   pairedAt: 'pairedAt',
   pairedDeviceInfo: 'pairedDeviceInfo',
+  lastPingAt: 'lastPingAt',
   name: 'name',
   location: 'location',
   licenseType: 'licenseType',
   status: 'status',
   sessionSequence: 'sessionSequence',
-  lastPingAt: 'lastPingAt',
-  accountId: 'accountId',
+  tenantId: 'tenantId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt',
+  deletedBy: 'deletedBy'
 } as const
 
 export type BoothScalarFieldEnum = (typeof BoothScalarFieldEnum)[keyof typeof BoothScalarFieldEnum]
@@ -118,7 +111,6 @@ export type ImageScalarFieldEnum = (typeof ImageScalarFieldEnum)[keyof typeof Im
 
 export const ClientLayoutScalarFieldEnum = {
   id: 'id',
-  accountId: 'accountId',
   templateId: 'templateId',
   name: 'name',
   price: 'price',
@@ -165,10 +157,19 @@ export const UserScalarFieldEnum = {
   passwordHash: 'passwordHash',
   name: 'name',
   phone: 'phone',
+  verificationToken: 'verificationToken',
+  verificationTokenExpiry: 'verificationTokenExpiry',
+  isPasswordSet: 'isPasswordSet',
   role: 'role',
-  isActive: 'isActive',
+  status: 'status',
+  businessName: 'businessName',
+  tenantId: 'tenantId',
+  invitedAt: 'invitedAt',
+  lastActiveAt: 'lastActiveAt',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt',
+  deletedBy: 'deletedBy'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]

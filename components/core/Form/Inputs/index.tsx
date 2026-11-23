@@ -1,4 +1,4 @@
-import { ControllerRenderProps, FormState, UseFormTrigger } from "react-hook-form";
+import { ControllerRenderProps, FormState, UseFormTrigger, UseFormWatch } from "react-hook-form";
 import { T_Field } from "..";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
@@ -29,7 +29,8 @@ type T_InputDetail = {
   schema: ZodEffects<any>;
   formState: FormState<any>;
   trigger: UseFormTrigger<any>;
-}
+  watch: UseFormWatch<any>;
+};
 
 export const spans = (span: T_Field['colSpan']) => {
   switch(span) {
@@ -66,7 +67,8 @@ const CheckboxCore = ({
   field,
   item,
   isDisabled,
-  isReadOnly
+  isReadOnly,
+  formState
 }: T_InputDetail) => {
   return (
     <Field orientation="horizontal" className={cn(spans(item?.colSpan?? 4))}>
@@ -74,6 +76,7 @@ const CheckboxCore = ({
         id={item.name}
         name={item.name}
         checked={field.value}
+        className={cn(item?.className, formState.errors[item.name] ? "border-scarlet-500" : "")}
         onCheckedChange={field.onChange}
         disabled={item?.isDisabled || isDisabled}
         readOnly={item?.isReadOnly || isReadOnly}
@@ -91,8 +94,11 @@ const SelectCore = ({
   isDisabled,
   isReadOnly,
   schema,
-  formState
+  formState,
+  watch
 }: T_InputDetail) => {
+  const alignItemWithTrigger = item?.alignItemWithTrigger ?? false;
+
   return (
     <Field className={cn(spans(item?.colSpan?? 4), "gap-1")}>
       {item?.label
@@ -112,10 +118,14 @@ const SelectCore = ({
         readOnly={item?.isReadOnly || isReadOnly}
         disabled={item?.isDisabled || isDisabled}
       >
-        <SelectTrigger className="w-48 h-12!">
+        <SelectTrigger className={cn(
+          "w-48 h-12! shadow rounded-xl",
+          item?.className,
+          formState.errors[item.name] ? "border-scarlet-500" : ""
+        )}>
           <SelectValue placeholder={item.placeholder?? "Select Option"} />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent alignItemWithTrigger={alignItemWithTrigger}>
           <SelectGroup>
             {item.options?.map((option) => (
               <SelectItem key={option.value} value={option.value}>
@@ -127,7 +137,9 @@ const SelectCore = ({
       </Select>
 
       {item?.description
-      ? <FieldDescription className="mt-0.5! text-xs text-dark-400">{item.description}</FieldDescription>
+      ? typeof item.description === "string"
+        ? <FieldDescription className="mt-0.5! text-xs text-dark-400">{item.description}</FieldDescription>
+        : <div className="text-xs">{item.description(watch)}</div>
       : null}
 
       {formState.errors[item.name]
@@ -146,6 +158,7 @@ const TextAreaCore = ({
   formState,
   trigger,
   onKeyDown,
+  watch,
   ...props
 }: React.TextareaHTMLAttributes<HTMLTextAreaElement> & T_InputDetail) => {
   return (
@@ -164,7 +177,11 @@ const TextAreaCore = ({
         {...props}
         {...field}
         id={item.name}
-        className={cn("p-4 min-h-30! max-h-60! font-mono", item?.className)}
+        className={cn(
+          "p-4 min-h-30! max-h-60! font-mono rounded-xl",
+          item?.className,
+          formState.errors[item.name] ? "border-scarlet-500" : ""
+        )}
         placeholder={item?.placeholder}
         onChange={(e) => {
           field.onChange(e);
@@ -177,7 +194,9 @@ const TextAreaCore = ({
       />
 
       {item?.description
-      ? <FieldDescription className="mt-0.5! text-xs text-dark-400">{item.description}</FieldDescription>
+      ? typeof item.description === "string"
+        ? <FieldDescription className="mt-0.5! text-xs text-dark-400">{item.description}</FieldDescription>
+        : <div className="text-xs">{item.description(watch)}</div>
       : null}
 
       {formState.errors[item.name]
@@ -194,6 +213,7 @@ const FileCore = ({
   isReadOnly,
   schema,
   formState,
+  watch
 }: T_InputDetail) => {
   const [isDragging, setIsDragging] = useState<boolean>(false);
   
@@ -246,7 +266,7 @@ const FileCore = ({
           isDragging ? "inset-0 opacity-100" : "-inset-full opacity-0"
         )} /> */}
 
-        <div className={cn("relative grid h-10 w-10 rounded-full transition-colors duration-500 place-items-center", isDragging ? "text-light-1 bg-primary-500" : "text-primary-500 bg-primary-100 dark:bg-primary-500/20")}>
+        <div className={cn("relative grid h-10 w-10 rounded-full transition-colors duration-500 place-items-center", isDragging ? "text-light-1 bg-primary-500" : "text-primary-500 bg-primary-100 dark:bg-primary-500/20", item.className)}>
           <Icon icon={isDragging ? "LuFileDown" : "LuFileUp"} size={20} className={cn(isDragging ? "animate-bounce" : "")} />
         </div>
         {field.value ? (
@@ -292,7 +312,9 @@ const FileCore = ({
       </label>
 
       {item?.description
-      ? <FieldDescription className="mt-0.5! text-xs text-dark-400">{item.description}</FieldDescription>
+      ? typeof item.description === "string"
+        ? <FieldDescription className="mt-0.5! text-xs text-dark-400">{item.description}</FieldDescription>
+        : <div className="text-xs">{item.description(watch)}</div>
       : null}
 
       {formState.errors[item.name]
@@ -309,7 +331,8 @@ const TextCore = ({
   isReadOnly,
   schema,
   formState,
-  trigger
+  trigger,
+  watch
 }: T_InputDetail) => {
   const [isPasswordVisible, setIsPasswordVisible] = useState<boolean>(false);
   
@@ -329,7 +352,11 @@ const TextCore = ({
         </FieldLabel>
       : null}
 
-      <InputGroup className={cn("h-12 gap-2 drop-shadow-sm")}>
+      <InputGroup className={cn(
+        "h-12 gap-2 drop-shadow-sm rounded-xl",
+        item.className,
+        formState.errors[item.name] ? "border-scarlet-500" : ""
+      )}>
         {item.icon
         ? <InputGroupAddon className="w-fit! h-fit!" align="inline-start">
             <Icon
@@ -343,7 +370,7 @@ const TextCore = ({
         <InputGroupInput
           {...field}
           id={item.name}
-          type={item?.name === "password" || item?.name === "confirm" ? (isPasswordVisible ? "text" : "password") : item?.type ?? "text"}
+          type={item?.name === "password" || item?.name === "confirmPassword" ? (isPasswordVisible ? "text" : "password") : item?.type ?? "text"}
           className={cn("font-mono")}
           placeholder={item?.placeholder}
           onChange={(e) => {
@@ -352,10 +379,12 @@ const TextCore = ({
               item?.onChange(trigger);
             }
           }}
+          min={item.min}
+          max={item.max}
           readOnly={item?.isReadOnly || isReadOnly}
           disabled={item?.isDisabled || isDisabled}
         />
-        {["password", "confirm"].includes(item.name ?? "") && item.useEyeToggle
+        {["password", "confirmPassword"].includes(item.name ?? "") && item.useEyeToggle
         ? <InputGroupAddon className="w-fit! h-fit!" align="inline-end">
             <InputGroupButton size="icon-xs" onClick={() => setIsPasswordVisible(!isPasswordVisible)}>
               <Icon
@@ -379,7 +408,9 @@ const TextCore = ({
       : null}
 
       {item?.description
-      ? <FieldDescription className="mt-0.5! text-xs text-dark-400">{item.description}</FieldDescription>
+      ? typeof item.description === "string"
+        ? <FieldDescription className="mt-0.5! text-xs text-dark-400">{item.description}</FieldDescription>
+        : <div className="text-xs">{item.description(watch)}</div>
       : null}
 
       {formState.errors[item.name]
