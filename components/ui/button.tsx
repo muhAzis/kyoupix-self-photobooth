@@ -1,6 +1,7 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
+import { Tooltip, TooltipTrigger, TooltipContent } from "./tooltip"
 
 const buttonVariants = cva(
   "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 cursor-pointer",
@@ -9,7 +10,8 @@ const buttonVariants = cva(
       variant: {
         // default: "bg-primary text-primary-foreground hover:bg-primary/80",
         default: "bg-twilight-500 text-white hover:bg-twilight-500/80",
-        special: "bg-gradient-to-r from-twilight-500 to-twilight-300 dark:to-twilight-700 text-white hover:bg-twilight-500/80",
+        admin_special: "admin-gradient text-white hover:bg-twilight-500/80 font-bold",
+        special: "bg-linear-to-r from-twilight-500 to-twilight-300 dark:to-twilight-700 text-white hover:bg-twilight-500/80 font-bold",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
@@ -21,7 +23,8 @@ const buttonVariants = cva(
         kiosk_destructive:
           "bg-scarlet-500/10 text-scarlet-500 hover:bg-scarlet-500/20 focus-visible:border-scarlet-500/40 focus-visible:ring-scarlet-500/20 dark:bg-scarlet-500/20 dark:hover:bg-scarlet-500/30 dark:focus-visible:ring-scarlet-500/40",
         link: "text-primary underline-offset-4 hover:underline",
-        blur: "px-10! py-6! font-pixel bg-foreground/5 hover:bg-foreground/10 border-border rounded-2xl backdrop-blur-lg"
+        blur: "px-10! py-6! font-pixel bg-foreground/5 hover:bg-foreground/10 border-border rounded-2xl backdrop-blur-lg",
+        danger: "bg-scarlet-500 text-snow border-none"
       },
       size: {
         default:
@@ -29,7 +32,8 @@ const buttonVariants = cva(
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
         // lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        lg: "h-9 gap-1.5 px-2.5 py-6 rounded-full has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        md: "h-7 gap-1.5 px-4 py-5 rounded-full has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        lg: "h-12 gap-1.5 px-4 rounded-full has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         big: "px-8 py-4 gap-2 text-lg has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 rounded-2xl",
         icon: "size-8",
         "icon-xs":
@@ -46,14 +50,36 @@ const buttonVariants = cva(
   }
 )
 
-export type T_Button = ButtonPrimitive.Props & VariantProps<typeof buttonVariants>
+export type T_Button = {
+  tooltip?: string;
+} & ButtonPrimitive.Props & VariantProps<typeof buttonVariants>
 
 function Button({
   className,
   variant = "default",
   size = "default",
+  tooltip,
   ...props
 }: T_Button) {
+  if (tooltip) {
+    return (
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <ButtonPrimitive
+              data-slot="button"
+              className={cn(buttonVariants({ variant, size, className }))}
+              {...props}
+            />
+          }
+        />
+        <TooltipContent>
+          <p>{tooltip}</p>
+        </TooltipContent>
+      </Tooltip>
+    )
+  }
+  
   return (
     <ButtonPrimitive
       data-slot="button"

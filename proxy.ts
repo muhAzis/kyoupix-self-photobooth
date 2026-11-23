@@ -30,11 +30,11 @@ export default async function proxy(req: NextRequest) {
   // Admin authentication
   const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
   const isAuthPage = url.pathname.startsWith('/login') || url.pathname.startsWith('/register');
-  const isDashboardPage = url.pathname.startsWith('/dashboard');
+  const isDashboardPage = url.pathname.startsWith('/admin');
 
   // Lempar ke dasbor jika sudah login tapi mencoba ke halaman login/register
   if (token && isAuthPage) {
-    url.pathname = '/dashboard';
+    url.pathname = '/admin';
     return NextResponse.redirect(url);
   }
 
@@ -52,6 +52,6 @@ export const config = {
     '/kiosk/:path*',
     '/login', 
     '/register', 
-    '/dashboard/:path*'
+    '/admin/:path*'
   ],
 };

@@ -1,12 +1,12 @@
 import { FieldGroup } from "@/components/ui/field";
-import { Button } from "@/components/ui/button";
+import { Button, T_Button } from "@/components/ui/button";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, ControllerRenderProps, FormState, UseFormReset, UseFormWatch, useForm } from "react-hook-form";
 import Icon, { T_IconList } from "../Icon";
 import Inputs, { spans } from "./Inputs";
 import { cn } from "@/lib/utils";
 import FieldArray from "./FieldArray";
-import { useEffect } from "react";
+import { JSX, useEffect } from "react";
 
 type T_SelectOption = {
   label: string | React.ReactNode;
@@ -15,22 +15,26 @@ type T_SelectOption = {
 
 export type T_Field = {
   subFields?: (watch: UseFormWatch<any>) => T_Field[];
+  emptyListText?: React.ReactNode;
   defaultSubFieldCount?: number;
   name: string;
   label?: React.ReactNode;
   type?: string;
   placeholder?: string;
-  description?: string;
+  description?: (watch: UseFormWatch<any>) => React.ReactNode;
   icon?: T_IconList;
   iconSize?: number;
   iconOnClick?: () => void;
   onChange?: (value?: any) => void;
   options?: T_SelectOption[];
+  alignItemWithTrigger?: boolean;
   fileAccept?: string[];
   maxFileSize?: number;
+  max?: number;
+  min?: number;
   fileSize?: number;
   hidden?: boolean;
-  colSpan?: 1 | 2 | 3 | 4;
+  colSpan?: 1 | 2 | 3 | 4 ;
   content?: (watch: UseFormWatch<any>) => React.ReactNode;
   className?: string;
   isDisabled?: boolean;
@@ -49,7 +53,9 @@ type T_Form = {
   defaultValues: any;
   isLoading?: boolean;
   className?: string;
-  submitText?: string;
+  submitText?: JSX.Element | string;
+  submitVariant?: T_Button["variant"];
+  submitDisabled?: ((formState: FormState<any>, watch: UseFormWatch<any>) => boolean) | boolean;
   customSubmitButton?: (formState?: FormState<any>) => React.ReactNode;
   values?: any;
   resetValues?: boolean;
@@ -67,6 +73,8 @@ const Form = ({
   isLoading,
   className,
   submitText,
+  submitVariant,
+  submitDisabled = false,
   customSubmitButton,
   values,
   resetValues = true,
@@ -101,6 +109,7 @@ const Form = ({
             schema={schema}
             formState={formState}
             trigger={trigger}
+            watch={watch}
           />
         );
       case "select":
@@ -113,6 +122,7 @@ const Form = ({
             schema={schema}
             formState={formState}
             trigger={trigger}
+            watch={watch}
           />
         )
       case "textarea":
@@ -125,6 +135,7 @@ const Form = ({
             schema={schema}
             formState={formState}
             trigger={trigger}
+            watch={watch}
           />
         )
       case "file":
@@ -137,6 +148,7 @@ const Form = ({
             schema={schema}
             formState={formState}
             trigger={trigger}
+            watch={watch}
           />
         )
       default:
@@ -149,6 +161,7 @@ const Form = ({
             schema={schema}
             formState={formState}
             trigger={trigger}
+            watch={watch}
           />
         )
     }
@@ -197,7 +210,7 @@ const Form = ({
                 type="button"
                 disabled={isLoading}
                 className="w-fit"
-                size="lg"
+                size="md"
                 variant="outline"
                 onClick={onCancel}
               >
@@ -206,9 +219,10 @@ const Form = ({
               : null}
             <Button
               type="submit"
-              disabled={isLoading || !formState.isDirty}
+              disabled={isLoading || !formState.isDirty || (typeof submitDisabled === "function" ? submitDisabled(formState, watch) : submitDisabled)}
               className="w-fit"
-              size="lg"
+              size="md"
+              variant={submitVariant}
             >
               {isLoading ? <Icon icon="LuLoader" className="animate-spin" /> : null}
               {submitText ?? (isLoading ? "Submitting..." : "Submit")}

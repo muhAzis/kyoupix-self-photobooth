@@ -132,26 +132,28 @@ const FieldArray = ({
   return (
     <div className="flex flex-col col-span-4 mt-2 gap-2">
       <div className="flex gap-4 items-center justify-between">
-        <FieldLabel
-          htmlFor={field?.name}
-          className={cn("font-semibold gap-1", !field.label && "capitalize")}
-        >
-          {field.label ?? field.name.replaceAll("_", " ")}
-          {isFieldRequired(schema, field.name) && <span className="text-primary-500">*</span>}
-        </FieldLabel>
+        {field?.label
+        ? <FieldLabel
+            htmlFor={field?.name}
+            className="font-semibold gap-1"
+          >
+            {field.label}
+            {field?.showAsterix && isFieldRequired(schema, field.name) && <span className="text-primary-500">*</span>}
+          </FieldLabel>
+        : null}
 
-        <Button type="button" onClick={handleAppend}>
+        <Button type="button" size="lg" className="ml-auto" onClick={handleAppend}>
           <Icon icon="LuPlus"/>
           Add
         </Button>
       </div>
       
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-4">
         {fields.length > 0
         ? fields.map((item, idx) => (
             <div key={`field-${item.id}-${idx}-of-${field?.name}`} className="flex flex-col gap-2">
               <div className="flex gap-2 items-center">
-                <div className="grid grid-cols-4 flex-1 gap-x-4 gap-y-2">
+                <div className={cn("grid grid-cols-4 flex-1 gap-x-4 gap-y-2", field.className)}>
                   {field.subFields
                   ? field.subFields(watch)?.map((subItem) => (
                     <Controller
@@ -164,7 +166,9 @@ const FieldArray = ({
                   : null}
                 </div>
                 {fields.length > 0
-                ? <Icon icon="LuX" onClick={() => handleRemove(idx)} />
+                ? <Button type="button" variant="ghost" size="icon-lg" onClick={() => handleRemove(idx)}>
+                    <Icon icon="Trash" className="text-scarlet-500" />
+                  </Button>
                 : null}
               </div>
 
@@ -182,7 +186,9 @@ const FieldArray = ({
               : null}
             </div>))
           : <div className="w-full text-center text-text-muted/50">
-              No "<span className="font-semibold">{field?.label ?? field.name.replaceAll("_", " ")}</span>" items yet
+              {field.emptyListText
+              ? field.emptyListText
+              : <span>No "<span className="font-semibold">{field?.label ?? field.name.replaceAll("_", " ")}</span>" items yet</span>}
             </div>}
       </div>
     </div>

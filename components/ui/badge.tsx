@@ -22,11 +22,37 @@ const badgeVariants = cva(
         blur_bright: "px-4 py-2 text-foreground font-pixel uppercase tracking-widest bg-foreground/1 border backdrop-blur-lg",
         kiosk: "px-3 py-1 text-sm bg-background/40 border backdrop-blur-lg",
         kiosk_primary: "px-3 py-1 text-sm text-primary bg-twilight-500 border backdrop-blur-lg",
-        admin_primary: "px-3 py-1 text-sm text-foreground bg-background"
+        admin_primary: "px-3 py-1 text-sm text-foreground bg-background",
+        admin_secondary: "px-2 py-1 text-sm text-foreground bg-background border-none",
+        twilight_soft: "px-3 py-1 text-sm text-twilight-500 font-bold border-none bg-twilight-500/10",
       },
+      color: {
+        twilight: "text-twilight-500 bg-twilight-500/10",
+        teal: "text-teal-500 bg-teal-500/10",
+        almond: "text-almond-500 bg-almond-500/10",
+        scarlet: "text-scarlet-500 bg-scarlet-500/10",
+        amber: "text-amber-500 bg-amber-500/10",
+        beige: "text-beige-500 bg-beige-500/10",
+        fuchsia: "text-fuchsia-500 bg-fuchsia-500/10",
+        rose: "text-rose-500 bg-rose-500/10",
+        lime: "text-lime-500 bg-lime-500/10",
+        orange: "text-orange-500 bg-orange-500/10",
+        cyan: "text-cyan-500 bg-cyan-500/10",
+        violet: "text-violet-500 bg-violet-500/10",
+        yellow: "text-yellow-500 bg-yellow-500/10",
+        indigo: "text-indigo-500 bg-indigo-500/10",
+        sky: "text-sky-500 bg-sky-500/10",
+        slate: "text-slate-500 bg-slate-500/10",
+        stone: "text-stone-500 bg-stone-500/10",
+        neutral: "text-neutral-500 bg-neutral-500/10",
+        pink: "text-pink-500 bg-pink-500/10",
+        emerald: "text-emerald-500 bg-emerald-500/10",
+        purple: "text-purple-500 bg-purple-500/10",
+      }
     },
     defaultVariants: {
       variant: "default",
+      color: "twilight",
     },
   }
 )
@@ -34,6 +60,7 @@ const badgeVariants = cva(
 function Badge({
   className,
   variant = "default",
+  color = "twilight",
   render,
   ...props
 }: useRender.ComponentProps<"span"> & VariantProps<typeof badgeVariants>) {
@@ -41,7 +68,7 @@ function Badge({
     defaultTagName: "span",
     props: mergeProps<"span">(
       {
-        className: cn(badgeVariants({ variant }), className),
+        className: cn(badgeVariants({ variant, color }), className),
       },
       props
     ),

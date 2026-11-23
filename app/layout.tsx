@@ -3,6 +3,7 @@ import { JetBrains_Mono, Space_Grotesk, Silkscreen } from "next/font/google";
 import "./globals.css";
 import Providers from "./providers";
 import { Toaster } from "@/components/ui/toast";
+import { DynamicDialog } from "@/components/core/Dialog";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -44,7 +45,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <Providers>
           {children}
-          <Toaster />
+          {/* <Toaster /> */}
+          <DynamicDialog />
         </Providers>
       </body>
     </html>

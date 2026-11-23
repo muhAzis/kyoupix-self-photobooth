@@ -1,23 +1,53 @@
+// 1. Peran Pengguna di Tingkat Sistem & Bisnis
+enum UserRole {
+  SUPERADMIN // Pengelola platform Kyoupix
+  TENANT_OWNER // Pemilik bisnis / penyewa utama
+  OPERATOR // Staf lapangan (handle mesin & printer)
+  CASHIER // Kasir (hanya akses sales & transaksi)
+}
+
+// 2. Status Akun
+enum UserStatus {
+  ACTIVE
+  INVITED
+  SUSPENDED
+}
+
 model User {
-  id           String @id @default(uuid())
-  email        String @unique
-  passwordHash String // Simpan password yang sudah di-hash (misal menggunakan bcrypt)
+  id           String  @id @default(uuid())
+  email        String  @unique
+  passwordHash String? // Nullable: staf yang diundang (INVITED) belum punya password sebelum aktivasi
+  name         String
+  phone        String?
 
-  // Profil Personal & Bisnis
-  name  String
-  // companyName String? // Nama bisnis klien (contoh: "Kedai Kopi Senja")
-  phone String? // Penting untuk kontak penagihan/support B2B
+  // Field untuk verifikasi/undangan email
+  verificationToken       String?   @unique
+  verificationTokenExpiry DateTime?
 
-  // Otorisasi & Status
-  role     UserRole @default(TENANT)
-  isActive Boolean  @default(true) // Switch untuk memblokir akun jika klien telat bayar langganan SaaS
+  // Status atau penanda apakah password sudah diatur
+  isPasswordSet Boolean @default(false)
+
+  // Kontrol Akses & Status
+  role   UserRole   @default(TENANT_OWNER)
+  status UserStatus @default(ACTIVE)
+
+  // Hirarki Multi-Tenant (Self-Relation untuk Staf)
+  // Jika user adalah staf (OPERATOR/CASHIER), tenantId mengarah ke id milik TENANT_OWNER
+  businessName String? // Nama brand/studio (contoh: "Kyoupix Studio")
+  tenantId     String?
+  tenantOwner  User?   @relation("TenantStaff", fields: [tenantId], references: [id], onDelete: Cascade)
+  staffMembers User[]  @relation("TenantStaff")
+
+  booths Booth[] @relation("TenantBooths")
 
   // Timestamps
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  invitedAt    DateTime?
+  lastActiveAt DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
+  deletedBy    String?
 
-  // --- Relasi ke Tabel Lain (Dipersiapkan untuk nanti) ---
-  // booths        Booth[]     // 1 Akun bisa memiliki banyak Mesin Booth
-  // layouts       Layout[]    // Layout khusus yang hanya dimiliki oleh akun ini
-  // transactions  Transaction[] 
+  @@index([tenantId])
+  @@index([role, status])
 }

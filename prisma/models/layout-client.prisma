@@ -1,7 +1,7 @@
 model ClientLayout {
-  id        String  @id @default(cuid())
-  accountId String
-  account   Account @relation(fields: [accountId], references: [id])
+  id String @id @default(cuid())
+  // accountId String
+  // account   Account @relation(fields: [accountId], references: [id])
 
   templateId String
   template   LayoutTemplate @relation(fields: [templateId], references: [id])

@@ -41,15 +41,17 @@ export type BoothMinAggregateOutputType = {
   isPaired: boolean | null
   pairedAt: Date | null
   pairedDeviceInfo: string | null
+  lastPingAt: Date | null
   name: string | null
   location: string | null
   licenseType: $Enums.BoothLicenseType | null
   status: $Enums.BoothStatus | null
   sessionSequence: number | null
-  lastPingAt: Date | null
-  accountId: string | null
+  tenantId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  deletedAt: Date | null
+  deletedBy: string | null
 }
 
 export type BoothMaxAggregateOutputType = {
@@ -59,15 +61,17 @@ export type BoothMaxAggregateOutputType = {
   isPaired: boolean | null
   pairedAt: Date | null
   pairedDeviceInfo: string | null
+  lastPingAt: Date | null
   name: string | null
   location: string | null
   licenseType: $Enums.BoothLicenseType | null
   status: $Enums.BoothStatus | null
   sessionSequence: number | null
-  lastPingAt: Date | null
-  accountId: string | null
+  tenantId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  deletedAt: Date | null
+  deletedBy: string | null
 }
 
 export type BoothCountAggregateOutputType = {
@@ -77,15 +81,17 @@ export type BoothCountAggregateOutputType = {
   isPaired: number
   pairedAt: number
   pairedDeviceInfo: number
+  lastPingAt: number
   name: number
   location: number
   licenseType: number
   status: number
   sessionSequence: number
-  lastPingAt: number
-  accountId: number
+  tenantId: number
   createdAt: number
   updatedAt: number
+  deletedAt: number
+  deletedBy: number
   _all: number
 }
 
@@ -105,15 +111,17 @@ export type BoothMinAggregateInputType = {
   isPaired?: true
   pairedAt?: true
   pairedDeviceInfo?: true
+  lastPingAt?: true
   name?: true
   location?: true
   licenseType?: true
   status?: true
   sessionSequence?: true
-  lastPingAt?: true
-  accountId?: true
+  tenantId?: true
   createdAt?: true
   updatedAt?: true
+  deletedAt?: true
+  deletedBy?: true
 }
 
 export type BoothMaxAggregateInputType = {
@@ -123,15 +131,17 @@ export type BoothMaxAggregateInputType = {
   isPaired?: true
   pairedAt?: true
   pairedDeviceInfo?: true
+  lastPingAt?: true
   name?: true
   location?: true
   licenseType?: true
   status?: true
   sessionSequence?: true
-  lastPingAt?: true
-  accountId?: true
+  tenantId?: true
   createdAt?: true
   updatedAt?: true
+  deletedAt?: true
+  deletedBy?: true
 }
 
 export type BoothCountAggregateInputType = {
@@ -141,15 +151,17 @@ export type BoothCountAggregateInputType = {
   isPaired?: true
   pairedAt?: true
   pairedDeviceInfo?: true
+  lastPingAt?: true
   name?: true
   location?: true
   licenseType?: true
   status?: true
   sessionSequence?: true
-  lastPingAt?: true
-  accountId?: true
+  tenantId?: true
   createdAt?: true
   updatedAt?: true
+  deletedAt?: true
+  deletedBy?: true
   _all?: true
 }
 
@@ -246,15 +258,17 @@ export type BoothGroupByOutputType = {
   isPaired: boolean
   pairedAt: Date | null
   pairedDeviceInfo: string | null
+  lastPingAt: Date | null
   name: string | null
   location: string | null
-  licenseType: $Enums.BoothLicenseType | null
+  licenseType: $Enums.BoothLicenseType
   status: $Enums.BoothStatus
   sessionSequence: number
-  lastPingAt: Date | null
-  accountId: string | null
+  tenantId: string
   createdAt: Date
   updatedAt: Date
+  deletedAt: Date | null
+  deletedBy: string | null
   _count: BoothCountAggregateOutputType | null
   _avg: BoothAvgAggregateOutputType | null
   _sum: BoothSumAggregateOutputType | null
@@ -287,16 +301,18 @@ export type BoothWhereInput = {
   isPaired?: Prisma.BoolFilter<"Booth"> | boolean
   pairedAt?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
   pairedDeviceInfo?: Prisma.StringNullableFilter<"Booth"> | string | null
+  lastPingAt?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
   name?: Prisma.StringNullableFilter<"Booth"> | string | null
   location?: Prisma.StringNullableFilter<"Booth"> | string | null
-  licenseType?: Prisma.EnumBoothLicenseTypeNullableFilter<"Booth"> | $Enums.BoothLicenseType | null
+  licenseType?: Prisma.EnumBoothLicenseTypeFilter<"Booth"> | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFilter<"Booth"> | $Enums.BoothStatus
   sessionSequence?: Prisma.IntFilter<"Booth"> | number
-  lastPingAt?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
-  accountId?: Prisma.StringNullableFilter<"Booth"> | string | null
+  tenantId?: Prisma.StringFilter<"Booth"> | string
   createdAt?: Prisma.DateTimeFilter<"Booth"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Booth"> | Date | string
-  account?: Prisma.XOR<Prisma.AccountNullableScalarRelationFilter, Prisma.AccountWhereInput> | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
+  deletedBy?: Prisma.StringNullableFilter<"Booth"> | string | null
+  tenant?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   clientLayouts?: Prisma.ClientLayoutListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
 }
@@ -308,16 +324,18 @@ export type BoothOrderByWithRelationInput = {
   isPaired?: Prisma.SortOrder
   pairedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   pairedDeviceInfo?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastPingAt?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
-  licenseType?: Prisma.SortOrderInput | Prisma.SortOrder
+  licenseType?: Prisma.SortOrder
   status?: Prisma.SortOrder
   sessionSequence?: Prisma.SortOrder
-  lastPingAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  accountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  account?: Prisma.AccountOrderByWithRelationInput
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedBy?: Prisma.SortOrderInput | Prisma.SortOrder
+  tenant?: Prisma.UserOrderByWithRelationInput
   clientLayouts?: Prisma.ClientLayoutOrderByRelationAggregateInput
   sessions?: Prisma.SessionOrderByRelationAggregateInput
 }
@@ -332,16 +350,18 @@ export type BoothWhereUniqueInput = Prisma.AtLeast<{
   isPaired?: Prisma.BoolFilter<"Booth"> | boolean
   pairedAt?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
   pairedDeviceInfo?: Prisma.StringNullableFilter<"Booth"> | string | null
+  lastPingAt?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
   name?: Prisma.StringNullableFilter<"Booth"> | string | null
   location?: Prisma.StringNullableFilter<"Booth"> | string | null
-  licenseType?: Prisma.EnumBoothLicenseTypeNullableFilter<"Booth"> | $Enums.BoothLicenseType | null
+  licenseType?: Prisma.EnumBoothLicenseTypeFilter<"Booth"> | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFilter<"Booth"> | $Enums.BoothStatus
   sessionSequence?: Prisma.IntFilter<"Booth"> | number
-  lastPingAt?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
-  accountId?: Prisma.StringNullableFilter<"Booth"> | string | null
+  tenantId?: Prisma.StringFilter<"Booth"> | string
   createdAt?: Prisma.DateTimeFilter<"Booth"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Booth"> | Date | string
-  account?: Prisma.XOR<Prisma.AccountNullableScalarRelationFilter, Prisma.AccountWhereInput> | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
+  deletedBy?: Prisma.StringNullableFilter<"Booth"> | string | null
+  tenant?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   clientLayouts?: Prisma.ClientLayoutListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
 }, "id" | "pairCode">
@@ -353,15 +373,17 @@ export type BoothOrderByWithAggregationInput = {
   isPaired?: Prisma.SortOrder
   pairedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   pairedDeviceInfo?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastPingAt?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
-  licenseType?: Prisma.SortOrderInput | Prisma.SortOrder
+  licenseType?: Prisma.SortOrder
   status?: Prisma.SortOrder
   sessionSequence?: Prisma.SortOrder
-  lastPingAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  accountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.BoothCountOrderByAggregateInput
   _avg?: Prisma.BoothAvgOrderByAggregateInput
   _max?: Prisma.BoothMaxOrderByAggregateInput
@@ -379,15 +401,17 @@ export type BoothScalarWhereWithAggregatesInput = {
   isPaired?: Prisma.BoolWithAggregatesFilter<"Booth"> | boolean
   pairedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Booth"> | Date | string | null
   pairedDeviceInfo?: Prisma.StringNullableWithAggregatesFilter<"Booth"> | string | null
+  lastPingAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Booth"> | Date | string | null
   name?: Prisma.StringNullableWithAggregatesFilter<"Booth"> | string | null
   location?: Prisma.StringNullableWithAggregatesFilter<"Booth"> | string | null
-  licenseType?: Prisma.EnumBoothLicenseTypeNullableWithAggregatesFilter<"Booth"> | $Enums.BoothLicenseType | null
+  licenseType?: Prisma.EnumBoothLicenseTypeWithAggregatesFilter<"Booth"> | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusWithAggregatesFilter<"Booth"> | $Enums.BoothStatus
   sessionSequence?: Prisma.IntWithAggregatesFilter<"Booth"> | number
-  lastPingAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Booth"> | Date | string | null
-  accountId?: Prisma.StringNullableWithAggregatesFilter<"Booth"> | string | null
+  tenantId?: Prisma.StringWithAggregatesFilter<"Booth"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Booth"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Booth"> | Date | string
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Booth"> | Date | string | null
+  deletedBy?: Prisma.StringNullableWithAggregatesFilter<"Booth"> | string | null
 }
 
 export type BoothCreateInput = {
@@ -397,15 +421,17 @@ export type BoothCreateInput = {
   isPaired?: boolean
   pairedAt?: Date | string | null
   pairedDeviceInfo?: string | null
+  lastPingAt?: Date | string | null
   name?: string | null
   location?: string | null
-  licenseType?: $Enums.BoothLicenseType | null
+  licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
   sessionSequence?: number
-  lastPingAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  account?: Prisma.AccountCreateNestedOneWithoutBoothsInput
+  deletedAt?: Date | string | null
+  deletedBy?: string | null
+  tenant: Prisma.UserCreateNestedOneWithoutBoothsInput
   clientLayouts?: Prisma.ClientLayoutCreateNestedManyWithoutBoothsInput
   sessions?: Prisma.SessionCreateNestedManyWithoutBoothInput
 }
@@ -417,15 +443,17 @@ export type BoothUncheckedCreateInput = {
   isPaired?: boolean
   pairedAt?: Date | string | null
   pairedDeviceInfo?: string | null
+  lastPingAt?: Date | string | null
   name?: string | null
   location?: string | null
-  licenseType?: $Enums.BoothLicenseType | null
+  licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
   sessionSequence?: number
-  lastPingAt?: Date | string | null
-  accountId?: string | null
+  tenantId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deletedBy?: string | null
   clientLayouts?: Prisma.ClientLayoutUncheckedCreateNestedManyWithoutBoothsInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutBoothInput
 }
@@ -437,15 +465,17 @@ export type BoothUpdateInput = {
   isPaired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pairedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pairedDeviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  licenseType?: Prisma.NullableEnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType | null
+  licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
-  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  account?: Prisma.AccountUpdateOneWithoutBoothsNestedInput
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tenant?: Prisma.UserUpdateOneRequiredWithoutBoothsNestedInput
   clientLayouts?: Prisma.ClientLayoutUpdateManyWithoutBoothsNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutBoothNestedInput
 }
@@ -457,15 +487,17 @@ export type BoothUncheckedUpdateInput = {
   isPaired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pairedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pairedDeviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  licenseType?: Prisma.NullableEnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType | null
+  licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
-  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  accountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientLayouts?: Prisma.ClientLayoutUncheckedUpdateManyWithoutBoothsNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutBoothNestedInput
 }
@@ -477,15 +509,17 @@ export type BoothCreateManyInput = {
   isPaired?: boolean
   pairedAt?: Date | string | null
   pairedDeviceInfo?: string | null
+  lastPingAt?: Date | string | null
   name?: string | null
   location?: string | null
-  licenseType?: $Enums.BoothLicenseType | null
+  licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
   sessionSequence?: number
-  lastPingAt?: Date | string | null
-  accountId?: string | null
+  tenantId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deletedBy?: string | null
 }
 
 export type BoothUpdateManyMutationInput = {
@@ -495,14 +529,16 @@ export type BoothUpdateManyMutationInput = {
   isPaired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pairedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pairedDeviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  licenseType?: Prisma.NullableEnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType | null
+  licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
-  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BoothUncheckedUpdateManyInput = {
@@ -512,25 +548,17 @@ export type BoothUncheckedUpdateManyInput = {
   isPaired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pairedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pairedDeviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  licenseType?: Prisma.NullableEnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType | null
+  licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
-  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  accountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type BoothListRelationFilter = {
-  every?: Prisma.BoothWhereInput
-  some?: Prisma.BoothWhereInput
-  none?: Prisma.BoothWhereInput
-}
-
-export type BoothOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type BoothCountOrderByAggregateInput = {
@@ -540,15 +568,17 @@ export type BoothCountOrderByAggregateInput = {
   isPaired?: Prisma.SortOrder
   pairedAt?: Prisma.SortOrder
   pairedDeviceInfo?: Prisma.SortOrder
+  lastPingAt?: Prisma.SortOrder
   name?: Prisma.SortOrder
   location?: Prisma.SortOrder
   licenseType?: Prisma.SortOrder
   status?: Prisma.SortOrder
   sessionSequence?: Prisma.SortOrder
-  lastPingAt?: Prisma.SortOrder
-  accountId?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+  deletedBy?: Prisma.SortOrder
 }
 
 export type BoothAvgOrderByAggregateInput = {
@@ -562,15 +592,17 @@ export type BoothMaxOrderByAggregateInput = {
   isPaired?: Prisma.SortOrder
   pairedAt?: Prisma.SortOrder
   pairedDeviceInfo?: Prisma.SortOrder
+  lastPingAt?: Prisma.SortOrder
   name?: Prisma.SortOrder
   location?: Prisma.SortOrder
   licenseType?: Prisma.SortOrder
   status?: Prisma.SortOrder
   sessionSequence?: Prisma.SortOrder
-  lastPingAt?: Prisma.SortOrder
-  accountId?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+  deletedBy?: Prisma.SortOrder
 }
 
 export type BoothMinOrderByAggregateInput = {
@@ -580,19 +612,31 @@ export type BoothMinOrderByAggregateInput = {
   isPaired?: Prisma.SortOrder
   pairedAt?: Prisma.SortOrder
   pairedDeviceInfo?: Prisma.SortOrder
+  lastPingAt?: Prisma.SortOrder
   name?: Prisma.SortOrder
   location?: Prisma.SortOrder
   licenseType?: Prisma.SortOrder
   status?: Prisma.SortOrder
   sessionSequence?: Prisma.SortOrder
-  lastPingAt?: Prisma.SortOrder
-  accountId?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+  deletedBy?: Prisma.SortOrder
 }
 
 export type BoothSumOrderByAggregateInput = {
   sessionSequence?: Prisma.SortOrder
+}
+
+export type BoothListRelationFilter = {
+  every?: Prisma.BoothWhereInput
+  some?: Prisma.BoothWhereInput
+  none?: Prisma.BoothWhereInput
+}
+
+export type BoothOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type BoothScalarRelationFilter = {
@@ -600,46 +644,8 @@ export type BoothScalarRelationFilter = {
   isNot?: Prisma.BoothWhereInput
 }
 
-export type BoothCreateNestedManyWithoutAccountInput = {
-  create?: Prisma.XOR<Prisma.BoothCreateWithoutAccountInput, Prisma.BoothUncheckedCreateWithoutAccountInput> | Prisma.BoothCreateWithoutAccountInput[] | Prisma.BoothUncheckedCreateWithoutAccountInput[]
-  connectOrCreate?: Prisma.BoothCreateOrConnectWithoutAccountInput | Prisma.BoothCreateOrConnectWithoutAccountInput[]
-  createMany?: Prisma.BoothCreateManyAccountInputEnvelope
-  connect?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
-}
-
-export type BoothUncheckedCreateNestedManyWithoutAccountInput = {
-  create?: Prisma.XOR<Prisma.BoothCreateWithoutAccountInput, Prisma.BoothUncheckedCreateWithoutAccountInput> | Prisma.BoothCreateWithoutAccountInput[] | Prisma.BoothUncheckedCreateWithoutAccountInput[]
-  connectOrCreate?: Prisma.BoothCreateOrConnectWithoutAccountInput | Prisma.BoothCreateOrConnectWithoutAccountInput[]
-  createMany?: Prisma.BoothCreateManyAccountInputEnvelope
-  connect?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
-}
-
-export type BoothUpdateManyWithoutAccountNestedInput = {
-  create?: Prisma.XOR<Prisma.BoothCreateWithoutAccountInput, Prisma.BoothUncheckedCreateWithoutAccountInput> | Prisma.BoothCreateWithoutAccountInput[] | Prisma.BoothUncheckedCreateWithoutAccountInput[]
-  connectOrCreate?: Prisma.BoothCreateOrConnectWithoutAccountInput | Prisma.BoothCreateOrConnectWithoutAccountInput[]
-  upsert?: Prisma.BoothUpsertWithWhereUniqueWithoutAccountInput | Prisma.BoothUpsertWithWhereUniqueWithoutAccountInput[]
-  createMany?: Prisma.BoothCreateManyAccountInputEnvelope
-  set?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
-  disconnect?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
-  delete?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
-  connect?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
-  update?: Prisma.BoothUpdateWithWhereUniqueWithoutAccountInput | Prisma.BoothUpdateWithWhereUniqueWithoutAccountInput[]
-  updateMany?: Prisma.BoothUpdateManyWithWhereWithoutAccountInput | Prisma.BoothUpdateManyWithWhereWithoutAccountInput[]
-  deleteMany?: Prisma.BoothScalarWhereInput | Prisma.BoothScalarWhereInput[]
-}
-
-export type BoothUncheckedUpdateManyWithoutAccountNestedInput = {
-  create?: Prisma.XOR<Prisma.BoothCreateWithoutAccountInput, Prisma.BoothUncheckedCreateWithoutAccountInput> | Prisma.BoothCreateWithoutAccountInput[] | Prisma.BoothUncheckedCreateWithoutAccountInput[]
-  connectOrCreate?: Prisma.BoothCreateOrConnectWithoutAccountInput | Prisma.BoothCreateOrConnectWithoutAccountInput[]
-  upsert?: Prisma.BoothUpsertWithWhereUniqueWithoutAccountInput | Prisma.BoothUpsertWithWhereUniqueWithoutAccountInput[]
-  createMany?: Prisma.BoothCreateManyAccountInputEnvelope
-  set?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
-  disconnect?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
-  delete?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
-  connect?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
-  update?: Prisma.BoothUpdateWithWhereUniqueWithoutAccountInput | Prisma.BoothUpdateWithWhereUniqueWithoutAccountInput[]
-  updateMany?: Prisma.BoothUpdateManyWithWhereWithoutAccountInput | Prisma.BoothUpdateManyWithWhereWithoutAccountInput[]
-  deleteMany?: Prisma.BoothScalarWhereInput | Prisma.BoothScalarWhereInput[]
+export type StringFieldUpdateOperationsInput = {
+  set?: string
 }
 
 export type NullableStringFieldUpdateOperationsInput = {
@@ -654,8 +660,8 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
-export type NullableEnumBoothLicenseTypeFieldUpdateOperationsInput = {
-  set?: $Enums.BoothLicenseType | null
+export type EnumBoothLicenseTypeFieldUpdateOperationsInput = {
+  set?: $Enums.BoothLicenseType
 }
 
 export type EnumBoothStatusFieldUpdateOperationsInput = {
@@ -726,89 +732,46 @@ export type BoothUpdateOneRequiredWithoutSessionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BoothUpdateToOneWithWhereWithoutSessionsInput, Prisma.BoothUpdateWithoutSessionsInput>, Prisma.BoothUncheckedUpdateWithoutSessionsInput>
 }
 
-export type BoothCreateWithoutAccountInput = {
-  id?: string
-  pairCode?: string | null
-  pairCodeExpiry?: Date | string | null
-  isPaired?: boolean
-  pairedAt?: Date | string | null
-  pairedDeviceInfo?: string | null
-  name?: string | null
-  location?: string | null
-  licenseType?: $Enums.BoothLicenseType | null
-  status?: $Enums.BoothStatus
-  sessionSequence?: number
-  lastPingAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  clientLayouts?: Prisma.ClientLayoutCreateNestedManyWithoutBoothsInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutBoothInput
+export type BoothCreateNestedManyWithoutTenantInput = {
+  create?: Prisma.XOR<Prisma.BoothCreateWithoutTenantInput, Prisma.BoothUncheckedCreateWithoutTenantInput> | Prisma.BoothCreateWithoutTenantInput[] | Prisma.BoothUncheckedCreateWithoutTenantInput[]
+  connectOrCreate?: Prisma.BoothCreateOrConnectWithoutTenantInput | Prisma.BoothCreateOrConnectWithoutTenantInput[]
+  createMany?: Prisma.BoothCreateManyTenantInputEnvelope
+  connect?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
 }
 
-export type BoothUncheckedCreateWithoutAccountInput = {
-  id?: string
-  pairCode?: string | null
-  pairCodeExpiry?: Date | string | null
-  isPaired?: boolean
-  pairedAt?: Date | string | null
-  pairedDeviceInfo?: string | null
-  name?: string | null
-  location?: string | null
-  licenseType?: $Enums.BoothLicenseType | null
-  status?: $Enums.BoothStatus
-  sessionSequence?: number
-  lastPingAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  clientLayouts?: Prisma.ClientLayoutUncheckedCreateNestedManyWithoutBoothsInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutBoothInput
+export type BoothUncheckedCreateNestedManyWithoutTenantInput = {
+  create?: Prisma.XOR<Prisma.BoothCreateWithoutTenantInput, Prisma.BoothUncheckedCreateWithoutTenantInput> | Prisma.BoothCreateWithoutTenantInput[] | Prisma.BoothUncheckedCreateWithoutTenantInput[]
+  connectOrCreate?: Prisma.BoothCreateOrConnectWithoutTenantInput | Prisma.BoothCreateOrConnectWithoutTenantInput[]
+  createMany?: Prisma.BoothCreateManyTenantInputEnvelope
+  connect?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
 }
 
-export type BoothCreateOrConnectWithoutAccountInput = {
-  where: Prisma.BoothWhereUniqueInput
-  create: Prisma.XOR<Prisma.BoothCreateWithoutAccountInput, Prisma.BoothUncheckedCreateWithoutAccountInput>
+export type BoothUpdateManyWithoutTenantNestedInput = {
+  create?: Prisma.XOR<Prisma.BoothCreateWithoutTenantInput, Prisma.BoothUncheckedCreateWithoutTenantInput> | Prisma.BoothCreateWithoutTenantInput[] | Prisma.BoothUncheckedCreateWithoutTenantInput[]
+  connectOrCreate?: Prisma.BoothCreateOrConnectWithoutTenantInput | Prisma.BoothCreateOrConnectWithoutTenantInput[]
+  upsert?: Prisma.BoothUpsertWithWhereUniqueWithoutTenantInput | Prisma.BoothUpsertWithWhereUniqueWithoutTenantInput[]
+  createMany?: Prisma.BoothCreateManyTenantInputEnvelope
+  set?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
+  disconnect?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
+  delete?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
+  connect?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
+  update?: Prisma.BoothUpdateWithWhereUniqueWithoutTenantInput | Prisma.BoothUpdateWithWhereUniqueWithoutTenantInput[]
+  updateMany?: Prisma.BoothUpdateManyWithWhereWithoutTenantInput | Prisma.BoothUpdateManyWithWhereWithoutTenantInput[]
+  deleteMany?: Prisma.BoothScalarWhereInput | Prisma.BoothScalarWhereInput[]
 }
 
-export type BoothCreateManyAccountInputEnvelope = {
-  data: Prisma.BoothCreateManyAccountInput | Prisma.BoothCreateManyAccountInput[]
-  skipDuplicates?: boolean
-}
-
-export type BoothUpsertWithWhereUniqueWithoutAccountInput = {
-  where: Prisma.BoothWhereUniqueInput
-  update: Prisma.XOR<Prisma.BoothUpdateWithoutAccountInput, Prisma.BoothUncheckedUpdateWithoutAccountInput>
-  create: Prisma.XOR<Prisma.BoothCreateWithoutAccountInput, Prisma.BoothUncheckedCreateWithoutAccountInput>
-}
-
-export type BoothUpdateWithWhereUniqueWithoutAccountInput = {
-  where: Prisma.BoothWhereUniqueInput
-  data: Prisma.XOR<Prisma.BoothUpdateWithoutAccountInput, Prisma.BoothUncheckedUpdateWithoutAccountInput>
-}
-
-export type BoothUpdateManyWithWhereWithoutAccountInput = {
-  where: Prisma.BoothScalarWhereInput
-  data: Prisma.XOR<Prisma.BoothUpdateManyMutationInput, Prisma.BoothUncheckedUpdateManyWithoutAccountInput>
-}
-
-export type BoothScalarWhereInput = {
-  AND?: Prisma.BoothScalarWhereInput | Prisma.BoothScalarWhereInput[]
-  OR?: Prisma.BoothScalarWhereInput[]
-  NOT?: Prisma.BoothScalarWhereInput | Prisma.BoothScalarWhereInput[]
-  id?: Prisma.StringFilter<"Booth"> | string
-  pairCode?: Prisma.StringNullableFilter<"Booth"> | string | null
-  pairCodeExpiry?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
-  isPaired?: Prisma.BoolFilter<"Booth"> | boolean
-  pairedAt?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
-  pairedDeviceInfo?: Prisma.StringNullableFilter<"Booth"> | string | null
-  name?: Prisma.StringNullableFilter<"Booth"> | string | null
-  location?: Prisma.StringNullableFilter<"Booth"> | string | null
-  licenseType?: Prisma.EnumBoothLicenseTypeNullableFilter<"Booth"> | $Enums.BoothLicenseType | null
-  status?: Prisma.EnumBoothStatusFilter<"Booth"> | $Enums.BoothStatus
-  sessionSequence?: Prisma.IntFilter<"Booth"> | number
-  lastPingAt?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
-  accountId?: Prisma.StringNullableFilter<"Booth"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"Booth"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Booth"> | Date | string
+export type BoothUncheckedUpdateManyWithoutTenantNestedInput = {
+  create?: Prisma.XOR<Prisma.BoothCreateWithoutTenantInput, Prisma.BoothUncheckedCreateWithoutTenantInput> | Prisma.BoothCreateWithoutTenantInput[] | Prisma.BoothUncheckedCreateWithoutTenantInput[]
+  connectOrCreate?: Prisma.BoothCreateOrConnectWithoutTenantInput | Prisma.BoothCreateOrConnectWithoutTenantInput[]
+  upsert?: Prisma.BoothUpsertWithWhereUniqueWithoutTenantInput | Prisma.BoothUpsertWithWhereUniqueWithoutTenantInput[]
+  createMany?: Prisma.BoothCreateManyTenantInputEnvelope
+  set?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
+  disconnect?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
+  delete?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
+  connect?: Prisma.BoothWhereUniqueInput | Prisma.BoothWhereUniqueInput[]
+  update?: Prisma.BoothUpdateWithWhereUniqueWithoutTenantInput | Prisma.BoothUpdateWithWhereUniqueWithoutTenantInput[]
+  updateMany?: Prisma.BoothUpdateManyWithWhereWithoutTenantInput | Prisma.BoothUpdateManyWithWhereWithoutTenantInput[]
+  deleteMany?: Prisma.BoothScalarWhereInput | Prisma.BoothScalarWhereInput[]
 }
 
 export type BoothCreateWithoutClientLayoutsInput = {
@@ -818,15 +781,17 @@ export type BoothCreateWithoutClientLayoutsInput = {
   isPaired?: boolean
   pairedAt?: Date | string | null
   pairedDeviceInfo?: string | null
+  lastPingAt?: Date | string | null
   name?: string | null
   location?: string | null
-  licenseType?: $Enums.BoothLicenseType | null
+  licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
   sessionSequence?: number
-  lastPingAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  account?: Prisma.AccountCreateNestedOneWithoutBoothsInput
+  deletedAt?: Date | string | null
+  deletedBy?: string | null
+  tenant: Prisma.UserCreateNestedOneWithoutBoothsInput
   sessions?: Prisma.SessionCreateNestedManyWithoutBoothInput
 }
 
@@ -837,15 +802,17 @@ export type BoothUncheckedCreateWithoutClientLayoutsInput = {
   isPaired?: boolean
   pairedAt?: Date | string | null
   pairedDeviceInfo?: string | null
+  lastPingAt?: Date | string | null
   name?: string | null
   location?: string | null
-  licenseType?: $Enums.BoothLicenseType | null
+  licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
   sessionSequence?: number
-  lastPingAt?: Date | string | null
-  accountId?: string | null
+  tenantId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deletedBy?: string | null
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutBoothInput
 }
 
@@ -870,6 +837,29 @@ export type BoothUpdateManyWithWhereWithoutClientLayoutsInput = {
   data: Prisma.XOR<Prisma.BoothUpdateManyMutationInput, Prisma.BoothUncheckedUpdateManyWithoutClientLayoutsInput>
 }
 
+export type BoothScalarWhereInput = {
+  AND?: Prisma.BoothScalarWhereInput | Prisma.BoothScalarWhereInput[]
+  OR?: Prisma.BoothScalarWhereInput[]
+  NOT?: Prisma.BoothScalarWhereInput | Prisma.BoothScalarWhereInput[]
+  id?: Prisma.StringFilter<"Booth"> | string
+  pairCode?: Prisma.StringNullableFilter<"Booth"> | string | null
+  pairCodeExpiry?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
+  isPaired?: Prisma.BoolFilter<"Booth"> | boolean
+  pairedAt?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
+  pairedDeviceInfo?: Prisma.StringNullableFilter<"Booth"> | string | null
+  lastPingAt?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
+  name?: Prisma.StringNullableFilter<"Booth"> | string | null
+  location?: Prisma.StringNullableFilter<"Booth"> | string | null
+  licenseType?: Prisma.EnumBoothLicenseTypeFilter<"Booth"> | $Enums.BoothLicenseType
+  status?: Prisma.EnumBoothStatusFilter<"Booth"> | $Enums.BoothStatus
+  sessionSequence?: Prisma.IntFilter<"Booth"> | number
+  tenantId?: Prisma.StringFilter<"Booth"> | string
+  createdAt?: Prisma.DateTimeFilter<"Booth"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Booth"> | Date | string
+  deletedAt?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
+  deletedBy?: Prisma.StringNullableFilter<"Booth"> | string | null
+}
+
 export type BoothCreateWithoutSessionsInput = {
   id?: string
   pairCode?: string | null
@@ -877,15 +867,17 @@ export type BoothCreateWithoutSessionsInput = {
   isPaired?: boolean
   pairedAt?: Date | string | null
   pairedDeviceInfo?: string | null
+  lastPingAt?: Date | string | null
   name?: string | null
   location?: string | null
-  licenseType?: $Enums.BoothLicenseType | null
+  licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
   sessionSequence?: number
-  lastPingAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  account?: Prisma.AccountCreateNestedOneWithoutBoothsInput
+  deletedAt?: Date | string | null
+  deletedBy?: string | null
+  tenant: Prisma.UserCreateNestedOneWithoutBoothsInput
   clientLayouts?: Prisma.ClientLayoutCreateNestedManyWithoutBoothsInput
 }
 
@@ -896,15 +888,17 @@ export type BoothUncheckedCreateWithoutSessionsInput = {
   isPaired?: boolean
   pairedAt?: Date | string | null
   pairedDeviceInfo?: string | null
+  lastPingAt?: Date | string | null
   name?: string | null
   location?: string | null
-  licenseType?: $Enums.BoothLicenseType | null
+  licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
   sessionSequence?: number
-  lastPingAt?: Date | string | null
-  accountId?: string | null
+  tenantId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deletedBy?: string | null
   clientLayouts?: Prisma.ClientLayoutUncheckedCreateNestedManyWithoutBoothsInput
 }
 
@@ -931,15 +925,17 @@ export type BoothUpdateWithoutSessionsInput = {
   isPaired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pairedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pairedDeviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  licenseType?: Prisma.NullableEnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType | null
+  licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
-  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  account?: Prisma.AccountUpdateOneWithoutBoothsNestedInput
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tenant?: Prisma.UserUpdateOneRequiredWithoutBoothsNestedInput
   clientLayouts?: Prisma.ClientLayoutUpdateManyWithoutBoothsNestedInput
 }
 
@@ -950,88 +946,86 @@ export type BoothUncheckedUpdateWithoutSessionsInput = {
   isPaired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pairedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pairedDeviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  licenseType?: Prisma.NullableEnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType | null
+  licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
-  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  accountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientLayouts?: Prisma.ClientLayoutUncheckedUpdateManyWithoutBoothsNestedInput
 }
 
-export type BoothCreateManyAccountInput = {
+export type BoothCreateWithoutTenantInput = {
   id?: string
   pairCode?: string | null
   pairCodeExpiry?: Date | string | null
   isPaired?: boolean
   pairedAt?: Date | string | null
   pairedDeviceInfo?: string | null
+  lastPingAt?: Date | string | null
   name?: string | null
   location?: string | null
-  licenseType?: $Enums.BoothLicenseType | null
+  licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
   sessionSequence?: number
-  lastPingAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deletedBy?: string | null
+  clientLayouts?: Prisma.ClientLayoutCreateNestedManyWithoutBoothsInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutBoothInput
 }
 
-export type BoothUpdateWithoutAccountInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  pairCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pairCodeExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  isPaired?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  pairedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  pairedDeviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  licenseType?: Prisma.NullableEnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType | null
-  status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
-  sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
-  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  clientLayouts?: Prisma.ClientLayoutUpdateManyWithoutBoothsNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutBoothNestedInput
+export type BoothUncheckedCreateWithoutTenantInput = {
+  id?: string
+  pairCode?: string | null
+  pairCodeExpiry?: Date | string | null
+  isPaired?: boolean
+  pairedAt?: Date | string | null
+  pairedDeviceInfo?: string | null
+  lastPingAt?: Date | string | null
+  name?: string | null
+  location?: string | null
+  licenseType?: $Enums.BoothLicenseType
+  status?: $Enums.BoothStatus
+  sessionSequence?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deletedBy?: string | null
+  clientLayouts?: Prisma.ClientLayoutUncheckedCreateNestedManyWithoutBoothsInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutBoothInput
 }
 
-export type BoothUncheckedUpdateWithoutAccountInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  pairCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pairCodeExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  isPaired?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  pairedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  pairedDeviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  licenseType?: Prisma.NullableEnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType | null
-  status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
-  sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
-  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  clientLayouts?: Prisma.ClientLayoutUncheckedUpdateManyWithoutBoothsNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutBoothNestedInput
+export type BoothCreateOrConnectWithoutTenantInput = {
+  where: Prisma.BoothWhereUniqueInput
+  create: Prisma.XOR<Prisma.BoothCreateWithoutTenantInput, Prisma.BoothUncheckedCreateWithoutTenantInput>
 }
 
-export type BoothUncheckedUpdateManyWithoutAccountInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  pairCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pairCodeExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  isPaired?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  pairedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  pairedDeviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  licenseType?: Prisma.NullableEnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType | null
-  status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
-  sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
-  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type BoothCreateManyTenantInputEnvelope = {
+  data: Prisma.BoothCreateManyTenantInput | Prisma.BoothCreateManyTenantInput[]
+  skipDuplicates?: boolean
+}
+
+export type BoothUpsertWithWhereUniqueWithoutTenantInput = {
+  where: Prisma.BoothWhereUniqueInput
+  update: Prisma.XOR<Prisma.BoothUpdateWithoutTenantInput, Prisma.BoothUncheckedUpdateWithoutTenantInput>
+  create: Prisma.XOR<Prisma.BoothCreateWithoutTenantInput, Prisma.BoothUncheckedCreateWithoutTenantInput>
+}
+
+export type BoothUpdateWithWhereUniqueWithoutTenantInput = {
+  where: Prisma.BoothWhereUniqueInput
+  data: Prisma.XOR<Prisma.BoothUpdateWithoutTenantInput, Prisma.BoothUncheckedUpdateWithoutTenantInput>
+}
+
+export type BoothUpdateManyWithWhereWithoutTenantInput = {
+  where: Prisma.BoothScalarWhereInput
+  data: Prisma.XOR<Prisma.BoothUpdateManyMutationInput, Prisma.BoothUncheckedUpdateManyWithoutTenantInput>
 }
 
 export type BoothUpdateWithoutClientLayoutsInput = {
@@ -1041,15 +1035,17 @@ export type BoothUpdateWithoutClientLayoutsInput = {
   isPaired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pairedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pairedDeviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  licenseType?: Prisma.NullableEnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType | null
+  licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
-  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  account?: Prisma.AccountUpdateOneWithoutBoothsNestedInput
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tenant?: Prisma.UserUpdateOneRequiredWithoutBoothsNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutBoothNestedInput
 }
 
@@ -1060,15 +1056,17 @@ export type BoothUncheckedUpdateWithoutClientLayoutsInput = {
   isPaired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pairedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pairedDeviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  licenseType?: Prisma.NullableEnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType | null
+  licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
-  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  accountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutBoothNestedInput
 }
 
@@ -1079,15 +1077,97 @@ export type BoothUncheckedUpdateManyWithoutClientLayoutsInput = {
   isPaired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   pairedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pairedDeviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  licenseType?: Prisma.NullableEnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType | null
+  licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
-  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  accountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type BoothCreateManyTenantInput = {
+  id?: string
+  pairCode?: string | null
+  pairCodeExpiry?: Date | string | null
+  isPaired?: boolean
+  pairedAt?: Date | string | null
+  pairedDeviceInfo?: string | null
+  lastPingAt?: Date | string | null
+  name?: string | null
+  location?: string | null
+  licenseType?: $Enums.BoothLicenseType
+  status?: $Enums.BoothStatus
+  sessionSequence?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  deletedBy?: string | null
+}
+
+export type BoothUpdateWithoutTenantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  pairCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairCodeExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPaired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  pairedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pairedDeviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
+  status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
+  sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientLayouts?: Prisma.ClientLayoutUpdateManyWithoutBoothsNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutBoothNestedInput
+}
+
+export type BoothUncheckedUpdateWithoutTenantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  pairCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairCodeExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPaired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  pairedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pairedDeviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
+  status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
+  sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientLayouts?: Prisma.ClientLayoutUncheckedUpdateManyWithoutBoothsNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutBoothNestedInput
+}
+
+export type BoothUncheckedUpdateManyWithoutTenantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  pairCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairCodeExpiry?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isPaired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  pairedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pairedDeviceInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastPingAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
+  status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
+  sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1137,16 +1217,18 @@ export type BoothSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   isPaired?: boolean
   pairedAt?: boolean
   pairedDeviceInfo?: boolean
+  lastPingAt?: boolean
   name?: boolean
   location?: boolean
   licenseType?: boolean
   status?: boolean
   sessionSequence?: boolean
-  lastPingAt?: boolean
-  accountId?: boolean
+  tenantId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  account?: boolean | Prisma.Booth$accountArgs<ExtArgs>
+  deletedAt?: boolean
+  deletedBy?: boolean
+  tenant?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   clientLayouts?: boolean | Prisma.Booth$clientLayoutsArgs<ExtArgs>
   sessions?: boolean | Prisma.Booth$sessionsArgs<ExtArgs>
   _count?: boolean | Prisma.BoothCountOutputTypeDefaultArgs<ExtArgs>
@@ -1159,16 +1241,18 @@ export type BoothSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   isPaired?: boolean
   pairedAt?: boolean
   pairedDeviceInfo?: boolean
+  lastPingAt?: boolean
   name?: boolean
   location?: boolean
   licenseType?: boolean
   status?: boolean
   sessionSequence?: boolean
-  lastPingAt?: boolean
-  accountId?: boolean
+  tenantId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  account?: boolean | Prisma.Booth$accountArgs<ExtArgs>
+  deletedAt?: boolean
+  deletedBy?: boolean
+  tenant?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["booth"]>
 
 export type BoothSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1178,16 +1262,18 @@ export type BoothSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   isPaired?: boolean
   pairedAt?: boolean
   pairedDeviceInfo?: boolean
+  lastPingAt?: boolean
   name?: boolean
   location?: boolean
   licenseType?: boolean
   status?: boolean
   sessionSequence?: boolean
-  lastPingAt?: boolean
-  accountId?: boolean
+  tenantId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  account?: boolean | Prisma.Booth$accountArgs<ExtArgs>
+  deletedAt?: boolean
+  deletedBy?: boolean
+  tenant?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["booth"]>
 
 export type BoothSelectScalar = {
@@ -1197,35 +1283,37 @@ export type BoothSelectScalar = {
   isPaired?: boolean
   pairedAt?: boolean
   pairedDeviceInfo?: boolean
+  lastPingAt?: boolean
   name?: boolean
   location?: boolean
   licenseType?: boolean
   status?: boolean
   sessionSequence?: boolean
-  lastPingAt?: boolean
-  accountId?: boolean
+  tenantId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  deletedAt?: boolean
+  deletedBy?: boolean
 }
 
-export type BoothOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "pairCode" | "pairCodeExpiry" | "isPaired" | "pairedAt" | "pairedDeviceInfo" | "name" | "location" | "licenseType" | "status" | "sessionSequence" | "lastPingAt" | "accountId" | "createdAt" | "updatedAt", ExtArgs["result"]["booth"]>
+export type BoothOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "pairCode" | "pairCodeExpiry" | "isPaired" | "pairedAt" | "pairedDeviceInfo" | "lastPingAt" | "name" | "location" | "licenseType" | "status" | "sessionSequence" | "tenantId" | "createdAt" | "updatedAt" | "deletedAt" | "deletedBy", ExtArgs["result"]["booth"]>
 export type BoothInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  account?: boolean | Prisma.Booth$accountArgs<ExtArgs>
+  tenant?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   clientLayouts?: boolean | Prisma.Booth$clientLayoutsArgs<ExtArgs>
   sessions?: boolean | Prisma.Booth$sessionsArgs<ExtArgs>
   _count?: boolean | Prisma.BoothCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BoothIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  account?: boolean | Prisma.Booth$accountArgs<ExtArgs>
+  tenant?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type BoothIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  account?: boolean | Prisma.Booth$accountArgs<ExtArgs>
+  tenant?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $BoothPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Booth"
   objects: {
-    account: Prisma.$AccountPayload<ExtArgs> | null
+    tenant: Prisma.$UserPayload<ExtArgs>
     clientLayouts: Prisma.$ClientLayoutPayload<ExtArgs>[]
     sessions: Prisma.$SessionPayload<ExtArgs>[]
   }
@@ -1236,15 +1324,17 @@ export type $BoothPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     isPaired: boolean
     pairedAt: Date | null
     pairedDeviceInfo: string | null
+    lastPingAt: Date | null
     name: string | null
     location: string | null
-    licenseType: $Enums.BoothLicenseType | null
+    licenseType: $Enums.BoothLicenseType
     status: $Enums.BoothStatus
     sessionSequence: number
-    lastPingAt: Date | null
-    accountId: string | null
+    tenantId: string
     createdAt: Date
     updatedAt: Date
+    deletedAt: Date | null
+    deletedBy: string | null
   }, ExtArgs["result"]["booth"]>
   composites: {}
 }
@@ -1639,7 +1729,7 @@ readonly fields: BoothFieldRefs;
  */
 export interface Prisma__BoothClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  account<T extends Prisma.Booth$accountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booth$accountArgs<ExtArgs>>): Prisma.Prisma__AccountClient<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  tenant<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   clientLayouts<T extends Prisma.Booth$clientLayoutsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booth$clientLayoutsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientLayoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sessions<T extends Prisma.Booth$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booth$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1677,15 +1767,17 @@ export interface BoothFieldRefs {
   readonly isPaired: Prisma.FieldRef<"Booth", 'Boolean'>
   readonly pairedAt: Prisma.FieldRef<"Booth", 'DateTime'>
   readonly pairedDeviceInfo: Prisma.FieldRef<"Booth", 'String'>
+  readonly lastPingAt: Prisma.FieldRef<"Booth", 'DateTime'>
   readonly name: Prisma.FieldRef<"Booth", 'String'>
   readonly location: Prisma.FieldRef<"Booth", 'String'>
   readonly licenseType: Prisma.FieldRef<"Booth", 'BoothLicenseType'>
   readonly status: Prisma.FieldRef<"Booth", 'BoothStatus'>
   readonly sessionSequence: Prisma.FieldRef<"Booth", 'Int'>
-  readonly lastPingAt: Prisma.FieldRef<"Booth", 'DateTime'>
-  readonly accountId: Prisma.FieldRef<"Booth", 'String'>
+  readonly tenantId: Prisma.FieldRef<"Booth", 'String'>
   readonly createdAt: Prisma.FieldRef<"Booth", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Booth", 'DateTime'>
+  readonly deletedAt: Prisma.FieldRef<"Booth", 'DateTime'>
+  readonly deletedBy: Prisma.FieldRef<"Booth", 'String'>
 }
     
 
@@ -2084,25 +2176,6 @@ export type BoothDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Booths to delete.
    */
   limit?: number
-}
-
-/**
- * Booth.account
- */
-export type Booth$accountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Account
-   */
-  select?: Prisma.AccountSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Account
-   */
-  omit?: Prisma.AccountOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AccountInclude<ExtArgs> | null
-  where?: Prisma.AccountWhereInput
 }
 
 /**

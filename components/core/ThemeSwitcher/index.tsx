@@ -11,7 +11,7 @@ type T_ThemeSwitcher = {
 }
 
 const ThemeSwitcher = ({ className }: T_ThemeSwitcher) => {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   
@@ -23,6 +23,8 @@ const ThemeSwitcher = ({ className }: T_ThemeSwitcher) => {
       )}/>
     );
   }
+
+  const isDark = resolvedTheme === "dark";
   
   return (
     <div
@@ -30,15 +32,15 @@ const ThemeSwitcher = ({ className }: T_ThemeSwitcher) => {
         "w-18 p-1 border border-twilight-500/50 hover:border-twilight-500 rounded-full overflow-hidden cursor-pointer transition-all",
         className
       )}
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      onClick={() => setTheme(isDark ? "light" : "dark")}
     >
       <div
         className={cn(
           "flex w-fit px-2 py-2 bg-twilight-500 text-white rounded-full place-content-center transition-all",
-          theme === "dark" ? "translate-x-7.5" : "translate-x-0"
+          isDark ? "translate-x-7.5" : "translate-x-0"
         )}
       >
-        <Icon icon={theme === "dark" ? "LuMoon" : "LuSun" }/>
+        <Icon icon={isDark ? "LuMoon" : "LuSun" }/>
       </div>
     </div>
   )

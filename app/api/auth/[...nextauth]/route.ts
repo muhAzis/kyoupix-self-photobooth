@@ -26,6 +26,10 @@ export const authOptions: NextAuthOptions = {
         throw new Error("Invalid email or password");
       };
 
+      if (!user.isPasswordSet || !user.passwordHash) {
+        throw new Error("User not activated. Please check your email to activate your account.");
+      };
+
       const passwordMatch = await bcrypt.compare(
         credentials?.password || "",
         user.passwordHash
@@ -34,6 +38,16 @@ export const authOptions: NextAuthOptions = {
       if (!passwordMatch) {
         throw new Error("Invalid email or password");
       };
+
+      if (user.status === "SUSPENDED") {
+        throw new Error("Account has been suspended. Please contact the administrator.");
+      } else if (user.status === "INVITED") {
+        throw new Error("Account is not activated. Please check your email to activate your account.");
+      }
+      
+      if (user.deletedAt) {
+        throw new Error("Account has been deleted. Please contact the administrator.");
+      }
 
       return {
         id: user.id,

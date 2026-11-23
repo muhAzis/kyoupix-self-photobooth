@@ -20,6 +20,7 @@ export type BoothLicenseType = (typeof BoothLicenseType)[keyof typeof BoothLicen
 export const BoothStatus = {
   ONLINE: 'ONLINE',
   OFFLINE: 'OFFLINE',
+  UNPAIRED: 'UNPAIRED',
   MAINTENANCE: 'MAINTENANCE'
 } as const
 
@@ -46,7 +47,18 @@ export type SessionStatus = (typeof SessionStatus)[keyof typeof SessionStatus]
 
 export const UserRole = {
   SUPERADMIN: 'SUPERADMIN',
-  TENANT: 'TENANT'
+  TENANT_OWNER: 'TENANT_OWNER',
+  OPERATOR: 'OPERATOR',
+  CASHIER: 'CASHIER'
 } as const
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
+
+
+export const UserStatus = {
+  ACTIVE: 'ACTIVE',
+  INVITED: 'INVITED',
+  SUSPENDED: 'SUSPENDED'
+} as const
+
+export type UserStatus = (typeof UserStatus)[keyof typeof UserStatus]

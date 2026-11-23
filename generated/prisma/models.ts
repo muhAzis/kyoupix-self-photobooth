@@ -8,7 +8,6 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/Account'
 export type * from './models/Booth'
 export type * from './models/Image'
 export type * from './models/ClientLayout'

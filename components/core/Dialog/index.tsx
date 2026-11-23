@@ -1,3 +1,6 @@
+"use client";
+
+import React from "react";
 import { Button, T_Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -12,33 +15,37 @@ import {
 import { cn } from "@/lib/utils";
 
 export type T_DialogCore = {
-  title: string | React.ReactNode;
-  description: string | React.ReactNode;
-  content: React.ReactNode;
+  title?: string | React.ReactNode;
+  description?: string | React.ReactNode;
+  content?: React.ReactNode;
+  children?: React.ReactNode;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   size?: "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl" | "6xl";
-  opener?: T_Button & {label?: string | React.ReactNode};
-  closer?: T_Button & {label?: string | React.ReactNode};
+  opener?: T_Button & { label?: string | React.ReactNode };
+  closer?: T_Button & { label?: string | React.ReactNode };
   footer?: React.ReactNode;
   contentClassName?: string;
   footerClassName?: string;
   headerClassName?: string;
-}
+  showCloseButton?: boolean;
+};
 
 const DialogCore = ({
   title,
   description,
   content,
+  children,
   open,
   onOpenChange,
-  size,
+  size = "lg",
   opener,
   closer,
   footer,
   contentClassName,
   footerClassName,
-  headerClassName
+  headerClassName,
+  showCloseButton = true,
 }: T_DialogCore) => {
   const getSize = () => {
     switch (size) {
@@ -60,35 +67,70 @@ const DialogCore = ({
         return "sm:max-w-sm! md:max-w-md! lg:max-w-lg! xl:max-w-xl! 2xl:max-w-2xl! 3xl:max-w-3xl! 4xl:max-w-4xl! 5xl:max-w-5xl!";
       case "6xl":
         return "sm:max-w-sm! md:max-w-md! lg:max-w-lg! xl:max-w-xl! 2xl:max-w-2xl! 3xl:max-w-3xl! 4xl:max-w-4xl! 5xl:max-w-5xl! 6xl:max-w-6xl!";
+      default:
+        return "";
     }
-  }
+  };
+
+  const renderedContent = content ?? children;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      {opener
-      ? <DialogTrigger render={<Button {...opener}>{opener.label ?? "Open Dialog"}</Button>} />
-      : null}
-      <DialogContent className={cn(getSize(), "flex flex-col w-full max-h-[80vh] overflow-hidden", contentClassName)}>
-        <DialogHeader className={cn(headerClassName)}>
-          <DialogTitle className="text-xl">{title}</DialogTitle>
-          <DialogDescription>
-            {description}
-          </DialogDescription>
-        </DialogHeader>
-        <div className="overflow-y-auto overflow-x-visible! scrollbar-none">
-          {content}
-        </div>
-        {footer
-        ? <DialogFooter className={cn(footerClassName)}>
-            {closer
-            ? <DialogClose render={<Button {...closer}>{closer.label ?? "Cancel"}</Button>} />
-            : null}
+      {opener ? (
+        <DialogTrigger
+          render={<Button {...opener}>{opener.label ?? "Open Dialog"}</Button>}
+        />
+      ) : null}
+      <DialogContent
+        showCloseButton={showCloseButton}
+        className={cn(
+          getSize(),
+          "flex flex-col w-full max-h-[85vh] px-8 py-6 overflow-hidden rounded-2xl",
+          contentClassName
+        )}
+      >
+        {title || description ? (
+          <DialogHeader className={cn("gap-0", headerClassName)}>
+            {title ? <DialogTitle className="text-xl font-bold">{title}</DialogTitle> : null}
+            {description ? (
+              <DialogDescription>{description}</DialogDescription>
+            ) : null}
+          </DialogHeader>
+        ) : null}
+
+        {renderedContent ? (
+          <div className="px-1 overflow-auto scrollbar-none">
+            {renderedContent}
+          </div>
+        ) : null}
+
+        {footer || closer ? (
+          <DialogFooter className={cn(footerClassName)}>
+            {closer ? (
+              <DialogClose
+                render={
+                  <Button variant="outline" {...closer}>
+                    {closer.label ?? "Cancel"}
+                  </Button>
+                }
+              />
+            ) : null}
             {footer}
           </DialogFooter>
-        : null}
+        ) : null}
       </DialogContent>
     </Dialog>
-  )
-}
+  );
+};
 
-export default DialogCore
+export default DialogCore;
+export { DialogCore };
+export { DynamicDialog } from "./DynamicDialog";
+export {
+  useDialogStore,
+  openDialog,
+  closeDialog,
+  updateDialog,
+  useDialog,
+} from "@/stores/admin/dialog.store";
+export type { T_DynamicDialogOptions, T_DialogSize } from "@/stores/admin/dialog.store";

@@ -11,9 +11,9 @@
  */
 
 @theme inline {
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-pixel: "Silkscreen", "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-pixel: var(--font-silkscreen), var(--font-jetbrains-mono), ui-monospace, monospace;
 
   --color-autofill-bg: var(--autofill-bg);
   --color-autofill-text: var(--autofill-text);
@@ -361,6 +361,10 @@
   .card-blur {
     @apply p-4 bg-card/50 border backdrop-blur-md rounded-2xl;
   }
+
+  .skeleton {
+    @apply h-4 w-full bg-muted rounded-xl animate-pulse
+  }
 }
 
 @utility text-mono {
@@ -520,11 +524,20 @@ input:-webkit-autofill:active {
   --admin-soft-gradient: linear-gradient(135deg, var(--card) 35%, color-mix(in oklab, var(--primary) 12%, var(--card)));
   --admin-shadow: 0 6px 28px -18px oklch(0.35 0.02 50 / 0.16);
   --shadow-soft: var(--admin-shadow);
+  --activate-surface: color-mix(in oklab, var(--primary) 10%, var(--card));
+  --activate-ink: oklch(0.34 0.08 279);
+  --activate-edge: color-mix(in oklab, var(--primary) 16%, var(--border));
+  --activate-bg:
+    radial-gradient(28rem 28rem at 82% 8%, color-mix(in oklab, var(--primary) 20%, transparent), transparent 62%),
+    radial-gradient(24rem 24rem at 6% 92%, color-mix(in oklab, var(--admin-teal) 14%, transparent), transparent 60%),
+    linear-gradient(155deg, var(--activate-surface), color-mix(in oklab, var(--activate-surface) 88%, var(--primary)));
   background: var(--background);
   color: var(--foreground);
   letter-spacing: 0;
 }
-.admin-app.admin-dark {
+.admin-app.admin-dark,
+:is(.dark .admin-app),
+:is(.dark.admin-app) {
   color-scheme: dark;
   --primary: var(--color-twilight-500);
   --background: oklch(0.19 0.008 62);
@@ -539,6 +552,15 @@ input:-webkit-autofill:active {
   --success: oklch(0.75 0.1 166);
   --warning: oklch(0.8 0.12 65);
   --destructive: oklch(0.75 0.15 25);
+  --admin-gradient: linear-gradient(125deg, var(--primary), var(--color-twilight-700));
+  --admin-soft-gradient: linear-gradient(135deg, var(--card) 35%, color-mix(in oklab, var(--primary) 12%, var(--card)));
+  --activate-surface: oklch(0.17 0.012 62);
+  --activate-ink: oklch(0.99 0 0);
+  --activate-edge: color-mix(in oklab, var(--admin-on-ink) 12%, transparent);
+  --activate-bg:
+    radial-gradient(28rem 28rem at 82% 8%, color-mix(in oklab, var(--primary) 45%, transparent), transparent 62%),
+    radial-gradient(24rem 24rem at 6% 92%, color-mix(in oklab, var(--admin-teal) 26%, transparent), transparent 60%),
+    linear-gradient(155deg, var(--activate-surface), color-mix(in oklab, var(--activate-surface) 78%, var(--primary)));
 }
 .admin-app [data-sidebar="sidebar"] { border-radius: 24px; border: none; box-shadow: var(--admin-shadow); }
 .admin-app [data-sidebar="menu-button"] { border-radius: 999px; height: 42px; padding-inline: 14px; }
@@ -564,6 +586,85 @@ input:-webkit-autofill:active {
 .admin-chart-label { fill: var(--muted-foreground); font-size: 11px; font-family: var(--font-sans); }
 .admin-gauge { background: conic-gradient(from 270deg at 50% 100%, var(--primary) 0deg 67deg, var(--color-almond-500) 67deg 126deg, var(--muted) 126deg 164deg, var(--admin-teal) 164deg 180deg, transparent 180deg); border-radius: 200px 200px 0 0; }
 .admin-gauge::after { content: ""; position: absolute; inset: 29px 29px 0; background: var(--card); border-radius: inherit; }
+
+.admin-activate {
+  background: var(--activate-bg);
+  color: var(--activate-ink);
+  border: 1px solid var(--activate-edge);
+}
+.admin-activate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--activate-ink);
+  opacity: 0.08;
+  pointer-events: none;
+}
+.admin-activate::after {
+  content: "";
+  position: absolute;
+  right: -8rem;
+  bottom: -8rem;
+  width: 30rem;
+  height: 30rem;
+  border-radius: 9999px;
+  background: repeating-radial-gradient(circle at center, color-mix(in oklab, var(--activate-ink) 18%, transparent) 0 1px, transparent 1px 26px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.admin-activate-page {
+  background:
+    radial-gradient(46rem 46rem at 10% 0%, color-mix(in oklab, var(--primary) 13%, transparent), transparent 60%),
+    radial-gradient(40rem 40rem at 94% 100%, color-mix(in oklab, var(--admin-teal) 11%, transparent), transparent 58%),
+    var(--background);
+}
+.admin-app.admin-dark.admin-activate-page {
+  background:
+    radial-gradient(46rem 46rem at 10% 0%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 60%),
+    radial-gradient(40rem 40rem at 94% 100%, color-mix(in oklab, var(--admin-teal) 16%, transparent), transparent 58%),
+    var(--background);
+}
+.admin-activate-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.admin-activate-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: var(--activate-ink);
+  opacity: 0.06;
+}
+.admin-activate-mark {
+  position: absolute;
+  bottom: -0.18em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(6.5rem, 19vw, 16rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: var(--primary);
+  opacity: 0.09;
+}
+.admin-app.admin-dark .admin-activate-mark { opacity: 0.15; }
+.admin-activate-corner {
+  position: absolute;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid color-mix(in oklab, var(--primary) 34%, transparent);
+}
+.admin-activate-corner-tl { top: 1.5rem; left: 1.5rem; border-right-color: transparent; border-bottom-color: transparent; border-top-left-radius: 1.1rem; }
+.admin-activate-corner-br { bottom: 1.5rem; right: 1.5rem; border-left-color: transparent; border-top-color: transparent; border-bottom-right-radius: 1.1rem; }
 
 @theme inline {
   --color-admin-teal: var(--admin-teal);

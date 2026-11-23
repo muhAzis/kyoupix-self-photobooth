@@ -36,7 +36,6 @@ export type ClientLayoutSumAggregateOutputType = {
 
 export type ClientLayoutMinAggregateOutputType = {
   id: string | null
-  accountId: string | null
   templateId: string | null
   name: string | null
   price: number | null
@@ -46,7 +45,6 @@ export type ClientLayoutMinAggregateOutputType = {
 
 export type ClientLayoutMaxAggregateOutputType = {
   id: string | null
-  accountId: string | null
   templateId: string | null
   name: string | null
   price: number | null
@@ -56,7 +54,6 @@ export type ClientLayoutMaxAggregateOutputType = {
 
 export type ClientLayoutCountAggregateOutputType = {
   id: number
-  accountId: number
   templateId: number
   name: number
   price: number
@@ -77,7 +74,6 @@ export type ClientLayoutSumAggregateInputType = {
 
 export type ClientLayoutMinAggregateInputType = {
   id?: true
-  accountId?: true
   templateId?: true
   name?: true
   price?: true
@@ -87,7 +83,6 @@ export type ClientLayoutMinAggregateInputType = {
 
 export type ClientLayoutMaxAggregateInputType = {
   id?: true
-  accountId?: true
   templateId?: true
   name?: true
   price?: true
@@ -97,7 +92,6 @@ export type ClientLayoutMaxAggregateInputType = {
 
 export type ClientLayoutCountAggregateInputType = {
   id?: true
-  accountId?: true
   templateId?: true
   name?: true
   price?: true
@@ -195,7 +189,6 @@ export type ClientLayoutGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 
 export type ClientLayoutGroupByOutputType = {
   id: string
-  accountId: string
   templateId: string
   name: string
   price: number
@@ -229,14 +222,12 @@ export type ClientLayoutWhereInput = {
   OR?: Prisma.ClientLayoutWhereInput[]
   NOT?: Prisma.ClientLayoutWhereInput | Prisma.ClientLayoutWhereInput[]
   id?: Prisma.StringFilter<"ClientLayout"> | string
-  accountId?: Prisma.StringFilter<"ClientLayout"> | string
   templateId?: Prisma.StringFilter<"ClientLayout"> | string
   name?: Prisma.StringFilter<"ClientLayout"> | string
   price?: Prisma.IntFilter<"ClientLayout"> | number
   isActive?: Prisma.BoolFilter<"ClientLayout"> | boolean
   customOverlayUrl?: Prisma.StringNullableFilter<"ClientLayout"> | string | null
   customElements?: Prisma.JsonNullableFilter<"ClientLayout">
-  account?: Prisma.XOR<Prisma.AccountScalarRelationFilter, Prisma.AccountWhereInput>
   template?: Prisma.XOR<Prisma.LayoutTemplateScalarRelationFilter, Prisma.LayoutTemplateWhereInput>
   booths?: Prisma.BoothListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
@@ -244,14 +235,12 @@ export type ClientLayoutWhereInput = {
 
 export type ClientLayoutOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  accountId?: Prisma.SortOrder
   templateId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   price?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   customOverlayUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   customElements?: Prisma.SortOrderInput | Prisma.SortOrder
-  account?: Prisma.AccountOrderByWithRelationInput
   template?: Prisma.LayoutTemplateOrderByWithRelationInput
   booths?: Prisma.BoothOrderByRelationAggregateInput
   sessions?: Prisma.SessionOrderByRelationAggregateInput
@@ -262,14 +251,12 @@ export type ClientLayoutWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.ClientLayoutWhereInput | Prisma.ClientLayoutWhereInput[]
   OR?: Prisma.ClientLayoutWhereInput[]
   NOT?: Prisma.ClientLayoutWhereInput | Prisma.ClientLayoutWhereInput[]
-  accountId?: Prisma.StringFilter<"ClientLayout"> | string
   templateId?: Prisma.StringFilter<"ClientLayout"> | string
   name?: Prisma.StringFilter<"ClientLayout"> | string
   price?: Prisma.IntFilter<"ClientLayout"> | number
   isActive?: Prisma.BoolFilter<"ClientLayout"> | boolean
   customOverlayUrl?: Prisma.StringNullableFilter<"ClientLayout"> | string | null
   customElements?: Prisma.JsonNullableFilter<"ClientLayout">
-  account?: Prisma.XOR<Prisma.AccountScalarRelationFilter, Prisma.AccountWhereInput>
   template?: Prisma.XOR<Prisma.LayoutTemplateScalarRelationFilter, Prisma.LayoutTemplateWhereInput>
   booths?: Prisma.BoothListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
@@ -277,7 +264,6 @@ export type ClientLayoutWhereUniqueInput = Prisma.AtLeast<{
 
 export type ClientLayoutOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  accountId?: Prisma.SortOrder
   templateId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   price?: Prisma.SortOrder
@@ -296,7 +282,6 @@ export type ClientLayoutScalarWhereWithAggregatesInput = {
   OR?: Prisma.ClientLayoutScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ClientLayoutScalarWhereWithAggregatesInput | Prisma.ClientLayoutScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"ClientLayout"> | string
-  accountId?: Prisma.StringWithAggregatesFilter<"ClientLayout"> | string
   templateId?: Prisma.StringWithAggregatesFilter<"ClientLayout"> | string
   name?: Prisma.StringWithAggregatesFilter<"ClientLayout"> | string
   price?: Prisma.IntWithAggregatesFilter<"ClientLayout"> | number
@@ -312,7 +297,6 @@ export type ClientLayoutCreateInput = {
   isActive?: boolean
   customOverlayUrl?: string | null
   customElements?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  account: Prisma.AccountCreateNestedOneWithoutClientLayoutsInput
   template: Prisma.LayoutTemplateCreateNestedOneWithoutClientLayoutsInput
   booths?: Prisma.BoothCreateNestedManyWithoutClientLayoutsInput
   sessions?: Prisma.SessionCreateNestedManyWithoutClientLayoutInput
@@ -320,7 +304,6 @@ export type ClientLayoutCreateInput = {
 
 export type ClientLayoutUncheckedCreateInput = {
   id?: string
-  accountId: string
   templateId: string
   name: string
   price: number
@@ -338,7 +321,6 @@ export type ClientLayoutUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customOverlayUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customElements?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  account?: Prisma.AccountUpdateOneRequiredWithoutClientLayoutsNestedInput
   template?: Prisma.LayoutTemplateUpdateOneRequiredWithoutClientLayoutsNestedInput
   booths?: Prisma.BoothUpdateManyWithoutClientLayoutsNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutClientLayoutNestedInput
@@ -346,7 +328,6 @@ export type ClientLayoutUpdateInput = {
 
 export type ClientLayoutUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   templateId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
@@ -359,7 +340,6 @@ export type ClientLayoutUncheckedUpdateInput = {
 
 export type ClientLayoutCreateManyInput = {
   id?: string
-  accountId: string
   templateId: string
   name: string
   price: number
@@ -379,7 +359,6 @@ export type ClientLayoutUpdateManyMutationInput = {
 
 export type ClientLayoutUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   templateId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
@@ -400,7 +379,6 @@ export type ClientLayoutOrderByRelationAggregateInput = {
 
 export type ClientLayoutCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  accountId?: Prisma.SortOrder
   templateId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   price?: Prisma.SortOrder
@@ -415,7 +393,6 @@ export type ClientLayoutAvgOrderByAggregateInput = {
 
 export type ClientLayoutMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  accountId?: Prisma.SortOrder
   templateId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   price?: Prisma.SortOrder
@@ -425,7 +402,6 @@ export type ClientLayoutMaxOrderByAggregateInput = {
 
 export type ClientLayoutMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  accountId?: Prisma.SortOrder
   templateId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   price?: Prisma.SortOrder
@@ -440,48 +416,6 @@ export type ClientLayoutSumOrderByAggregateInput = {
 export type ClientLayoutNullableScalarRelationFilter = {
   is?: Prisma.ClientLayoutWhereInput | null
   isNot?: Prisma.ClientLayoutWhereInput | null
-}
-
-export type ClientLayoutCreateNestedManyWithoutAccountInput = {
-  create?: Prisma.XOR<Prisma.ClientLayoutCreateWithoutAccountInput, Prisma.ClientLayoutUncheckedCreateWithoutAccountInput> | Prisma.ClientLayoutCreateWithoutAccountInput[] | Prisma.ClientLayoutUncheckedCreateWithoutAccountInput[]
-  connectOrCreate?: Prisma.ClientLayoutCreateOrConnectWithoutAccountInput | Prisma.ClientLayoutCreateOrConnectWithoutAccountInput[]
-  createMany?: Prisma.ClientLayoutCreateManyAccountInputEnvelope
-  connect?: Prisma.ClientLayoutWhereUniqueInput | Prisma.ClientLayoutWhereUniqueInput[]
-}
-
-export type ClientLayoutUncheckedCreateNestedManyWithoutAccountInput = {
-  create?: Prisma.XOR<Prisma.ClientLayoutCreateWithoutAccountInput, Prisma.ClientLayoutUncheckedCreateWithoutAccountInput> | Prisma.ClientLayoutCreateWithoutAccountInput[] | Prisma.ClientLayoutUncheckedCreateWithoutAccountInput[]
-  connectOrCreate?: Prisma.ClientLayoutCreateOrConnectWithoutAccountInput | Prisma.ClientLayoutCreateOrConnectWithoutAccountInput[]
-  createMany?: Prisma.ClientLayoutCreateManyAccountInputEnvelope
-  connect?: Prisma.ClientLayoutWhereUniqueInput | Prisma.ClientLayoutWhereUniqueInput[]
-}
-
-export type ClientLayoutUpdateManyWithoutAccountNestedInput = {
-  create?: Prisma.XOR<Prisma.ClientLayoutCreateWithoutAccountInput, Prisma.ClientLayoutUncheckedCreateWithoutAccountInput> | Prisma.ClientLayoutCreateWithoutAccountInput[] | Prisma.ClientLayoutUncheckedCreateWithoutAccountInput[]
-  connectOrCreate?: Prisma.ClientLayoutCreateOrConnectWithoutAccountInput | Prisma.ClientLayoutCreateOrConnectWithoutAccountInput[]
-  upsert?: Prisma.ClientLayoutUpsertWithWhereUniqueWithoutAccountInput | Prisma.ClientLayoutUpsertWithWhereUniqueWithoutAccountInput[]
-  createMany?: Prisma.ClientLayoutCreateManyAccountInputEnvelope
-  set?: Prisma.ClientLayoutWhereUniqueInput | Prisma.ClientLayoutWhereUniqueInput[]
-  disconnect?: Prisma.ClientLayoutWhereUniqueInput | Prisma.ClientLayoutWhereUniqueInput[]
-  delete?: Prisma.ClientLayoutWhereUniqueInput | Prisma.ClientLayoutWhereUniqueInput[]
-  connect?: Prisma.ClientLayoutWhereUniqueInput | Prisma.ClientLayoutWhereUniqueInput[]
-  update?: Prisma.ClientLayoutUpdateWithWhereUniqueWithoutAccountInput | Prisma.ClientLayoutUpdateWithWhereUniqueWithoutAccountInput[]
-  updateMany?: Prisma.ClientLayoutUpdateManyWithWhereWithoutAccountInput | Prisma.ClientLayoutUpdateManyWithWhereWithoutAccountInput[]
-  deleteMany?: Prisma.ClientLayoutScalarWhereInput | Prisma.ClientLayoutScalarWhereInput[]
-}
-
-export type ClientLayoutUncheckedUpdateManyWithoutAccountNestedInput = {
-  create?: Prisma.XOR<Prisma.ClientLayoutCreateWithoutAccountInput, Prisma.ClientLayoutUncheckedCreateWithoutAccountInput> | Prisma.ClientLayoutCreateWithoutAccountInput[] | Prisma.ClientLayoutUncheckedCreateWithoutAccountInput[]
-  connectOrCreate?: Prisma.ClientLayoutCreateOrConnectWithoutAccountInput | Prisma.ClientLayoutCreateOrConnectWithoutAccountInput[]
-  upsert?: Prisma.ClientLayoutUpsertWithWhereUniqueWithoutAccountInput | Prisma.ClientLayoutUpsertWithWhereUniqueWithoutAccountInput[]
-  createMany?: Prisma.ClientLayoutCreateManyAccountInputEnvelope
-  set?: Prisma.ClientLayoutWhereUniqueInput | Prisma.ClientLayoutWhereUniqueInput[]
-  disconnect?: Prisma.ClientLayoutWhereUniqueInput | Prisma.ClientLayoutWhereUniqueInput[]
-  delete?: Prisma.ClientLayoutWhereUniqueInput | Prisma.ClientLayoutWhereUniqueInput[]
-  connect?: Prisma.ClientLayoutWhereUniqueInput | Prisma.ClientLayoutWhereUniqueInput[]
-  update?: Prisma.ClientLayoutUpdateWithWhereUniqueWithoutAccountInput | Prisma.ClientLayoutUpdateWithWhereUniqueWithoutAccountInput[]
-  updateMany?: Prisma.ClientLayoutUpdateManyWithWhereWithoutAccountInput | Prisma.ClientLayoutUpdateManyWithWhereWithoutAccountInput[]
-  deleteMany?: Prisma.ClientLayoutScalarWhereInput | Prisma.ClientLayoutScalarWhereInput[]
 }
 
 export type ClientLayoutCreateNestedManyWithoutBoothsInput = {
@@ -580,70 +514,6 @@ export type ClientLayoutUpdateOneWithoutSessionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClientLayoutUpdateToOneWithWhereWithoutSessionsInput, Prisma.ClientLayoutUpdateWithoutSessionsInput>, Prisma.ClientLayoutUncheckedUpdateWithoutSessionsInput>
 }
 
-export type ClientLayoutCreateWithoutAccountInput = {
-  id?: string
-  name: string
-  price: number
-  isActive?: boolean
-  customOverlayUrl?: string | null
-  customElements?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  template: Prisma.LayoutTemplateCreateNestedOneWithoutClientLayoutsInput
-  booths?: Prisma.BoothCreateNestedManyWithoutClientLayoutsInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutClientLayoutInput
-}
-
-export type ClientLayoutUncheckedCreateWithoutAccountInput = {
-  id?: string
-  templateId: string
-  name: string
-  price: number
-  isActive?: boolean
-  customOverlayUrl?: string | null
-  customElements?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  booths?: Prisma.BoothUncheckedCreateNestedManyWithoutClientLayoutsInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutClientLayoutInput
-}
-
-export type ClientLayoutCreateOrConnectWithoutAccountInput = {
-  where: Prisma.ClientLayoutWhereUniqueInput
-  create: Prisma.XOR<Prisma.ClientLayoutCreateWithoutAccountInput, Prisma.ClientLayoutUncheckedCreateWithoutAccountInput>
-}
-
-export type ClientLayoutCreateManyAccountInputEnvelope = {
-  data: Prisma.ClientLayoutCreateManyAccountInput | Prisma.ClientLayoutCreateManyAccountInput[]
-  skipDuplicates?: boolean
-}
-
-export type ClientLayoutUpsertWithWhereUniqueWithoutAccountInput = {
-  where: Prisma.ClientLayoutWhereUniqueInput
-  update: Prisma.XOR<Prisma.ClientLayoutUpdateWithoutAccountInput, Prisma.ClientLayoutUncheckedUpdateWithoutAccountInput>
-  create: Prisma.XOR<Prisma.ClientLayoutCreateWithoutAccountInput, Prisma.ClientLayoutUncheckedCreateWithoutAccountInput>
-}
-
-export type ClientLayoutUpdateWithWhereUniqueWithoutAccountInput = {
-  where: Prisma.ClientLayoutWhereUniqueInput
-  data: Prisma.XOR<Prisma.ClientLayoutUpdateWithoutAccountInput, Prisma.ClientLayoutUncheckedUpdateWithoutAccountInput>
-}
-
-export type ClientLayoutUpdateManyWithWhereWithoutAccountInput = {
-  where: Prisma.ClientLayoutScalarWhereInput
-  data: Prisma.XOR<Prisma.ClientLayoutUpdateManyMutationInput, Prisma.ClientLayoutUncheckedUpdateManyWithoutAccountInput>
-}
-
-export type ClientLayoutScalarWhereInput = {
-  AND?: Prisma.ClientLayoutScalarWhereInput | Prisma.ClientLayoutScalarWhereInput[]
-  OR?: Prisma.ClientLayoutScalarWhereInput[]
-  NOT?: Prisma.ClientLayoutScalarWhereInput | Prisma.ClientLayoutScalarWhereInput[]
-  id?: Prisma.StringFilter<"ClientLayout"> | string
-  accountId?: Prisma.StringFilter<"ClientLayout"> | string
-  templateId?: Prisma.StringFilter<"ClientLayout"> | string
-  name?: Prisma.StringFilter<"ClientLayout"> | string
-  price?: Prisma.IntFilter<"ClientLayout"> | number
-  isActive?: Prisma.BoolFilter<"ClientLayout"> | boolean
-  customOverlayUrl?: Prisma.StringNullableFilter<"ClientLayout"> | string | null
-  customElements?: Prisma.JsonNullableFilter<"ClientLayout">
-}
-
 export type ClientLayoutCreateWithoutBoothsInput = {
   id?: string
   name: string
@@ -651,14 +521,12 @@ export type ClientLayoutCreateWithoutBoothsInput = {
   isActive?: boolean
   customOverlayUrl?: string | null
   customElements?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  account: Prisma.AccountCreateNestedOneWithoutClientLayoutsInput
   template: Prisma.LayoutTemplateCreateNestedOneWithoutClientLayoutsInput
   sessions?: Prisma.SessionCreateNestedManyWithoutClientLayoutInput
 }
 
 export type ClientLayoutUncheckedCreateWithoutBoothsInput = {
   id?: string
-  accountId: string
   templateId: string
   name: string
   price: number
@@ -689,6 +557,19 @@ export type ClientLayoutUpdateManyWithWhereWithoutBoothsInput = {
   data: Prisma.XOR<Prisma.ClientLayoutUpdateManyMutationInput, Prisma.ClientLayoutUncheckedUpdateManyWithoutBoothsInput>
 }
 
+export type ClientLayoutScalarWhereInput = {
+  AND?: Prisma.ClientLayoutScalarWhereInput | Prisma.ClientLayoutScalarWhereInput[]
+  OR?: Prisma.ClientLayoutScalarWhereInput[]
+  NOT?: Prisma.ClientLayoutScalarWhereInput | Prisma.ClientLayoutScalarWhereInput[]
+  id?: Prisma.StringFilter<"ClientLayout"> | string
+  templateId?: Prisma.StringFilter<"ClientLayout"> | string
+  name?: Prisma.StringFilter<"ClientLayout"> | string
+  price?: Prisma.IntFilter<"ClientLayout"> | number
+  isActive?: Prisma.BoolFilter<"ClientLayout"> | boolean
+  customOverlayUrl?: Prisma.StringNullableFilter<"ClientLayout"> | string | null
+  customElements?: Prisma.JsonNullableFilter<"ClientLayout">
+}
+
 export type ClientLayoutCreateWithoutTemplateInput = {
   id?: string
   name: string
@@ -696,14 +577,12 @@ export type ClientLayoutCreateWithoutTemplateInput = {
   isActive?: boolean
   customOverlayUrl?: string | null
   customElements?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  account: Prisma.AccountCreateNestedOneWithoutClientLayoutsInput
   booths?: Prisma.BoothCreateNestedManyWithoutClientLayoutsInput
   sessions?: Prisma.SessionCreateNestedManyWithoutClientLayoutInput
 }
 
 export type ClientLayoutUncheckedCreateWithoutTemplateInput = {
   id?: string
-  accountId: string
   name: string
   price: number
   isActive?: boolean
@@ -746,14 +625,12 @@ export type ClientLayoutCreateWithoutSessionsInput = {
   isActive?: boolean
   customOverlayUrl?: string | null
   customElements?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  account: Prisma.AccountCreateNestedOneWithoutClientLayoutsInput
   template: Prisma.LayoutTemplateCreateNestedOneWithoutClientLayoutsInput
   booths?: Prisma.BoothCreateNestedManyWithoutClientLayoutsInput
 }
 
 export type ClientLayoutUncheckedCreateWithoutSessionsInput = {
   id?: string
-  accountId: string
   templateId: string
   name: string
   price: number
@@ -786,14 +663,12 @@ export type ClientLayoutUpdateWithoutSessionsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customOverlayUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customElements?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  account?: Prisma.AccountUpdateOneRequiredWithoutClientLayoutsNestedInput
   template?: Prisma.LayoutTemplateUpdateOneRequiredWithoutClientLayoutsNestedInput
   booths?: Prisma.BoothUpdateManyWithoutClientLayoutsNestedInput
 }
 
 export type ClientLayoutUncheckedUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   templateId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
@@ -801,50 +676,6 @@ export type ClientLayoutUncheckedUpdateWithoutSessionsInput = {
   customOverlayUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customElements?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   booths?: Prisma.BoothUncheckedUpdateManyWithoutClientLayoutsNestedInput
-}
-
-export type ClientLayoutCreateManyAccountInput = {
-  id?: string
-  templateId: string
-  name: string
-  price: number
-  isActive?: boolean
-  customOverlayUrl?: string | null
-  customElements?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-}
-
-export type ClientLayoutUpdateWithoutAccountInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.IntFieldUpdateOperationsInput | number
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  customOverlayUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  customElements?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  template?: Prisma.LayoutTemplateUpdateOneRequiredWithoutClientLayoutsNestedInput
-  booths?: Prisma.BoothUpdateManyWithoutClientLayoutsNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutClientLayoutNestedInput
-}
-
-export type ClientLayoutUncheckedUpdateWithoutAccountInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  templateId?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.IntFieldUpdateOperationsInput | number
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  customOverlayUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  customElements?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  booths?: Prisma.BoothUncheckedUpdateManyWithoutClientLayoutsNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutClientLayoutNestedInput
-}
-
-export type ClientLayoutUncheckedUpdateManyWithoutAccountInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  templateId?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  price?: Prisma.IntFieldUpdateOperationsInput | number
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  customOverlayUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  customElements?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type ClientLayoutUpdateWithoutBoothsInput = {
@@ -854,14 +685,12 @@ export type ClientLayoutUpdateWithoutBoothsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customOverlayUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customElements?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  account?: Prisma.AccountUpdateOneRequiredWithoutClientLayoutsNestedInput
   template?: Prisma.LayoutTemplateUpdateOneRequiredWithoutClientLayoutsNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutClientLayoutNestedInput
 }
 
 export type ClientLayoutUncheckedUpdateWithoutBoothsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   templateId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
@@ -873,7 +702,6 @@ export type ClientLayoutUncheckedUpdateWithoutBoothsInput = {
 
 export type ClientLayoutUncheckedUpdateManyWithoutBoothsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   templateId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
@@ -884,7 +712,6 @@ export type ClientLayoutUncheckedUpdateManyWithoutBoothsInput = {
 
 export type ClientLayoutCreateManyTemplateInput = {
   id?: string
-  accountId: string
   name: string
   price: number
   isActive?: boolean
@@ -899,14 +726,12 @@ export type ClientLayoutUpdateWithoutTemplateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   customOverlayUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customElements?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  account?: Prisma.AccountUpdateOneRequiredWithoutClientLayoutsNestedInput
   booths?: Prisma.BoothUpdateManyWithoutClientLayoutsNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutClientLayoutNestedInput
 }
 
 export type ClientLayoutUncheckedUpdateWithoutTemplateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -918,7 +743,6 @@ export type ClientLayoutUncheckedUpdateWithoutTemplateInput = {
 
 export type ClientLayoutUncheckedUpdateManyWithoutTemplateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  accountId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -968,14 +792,12 @@ export type ClientLayoutCountOutputTypeCountSessionsArgs<ExtArgs extends runtime
 
 export type ClientLayoutSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  accountId?: boolean
   templateId?: boolean
   name?: boolean
   price?: boolean
   isActive?: boolean
   customOverlayUrl?: boolean
   customElements?: boolean
-  account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   template?: boolean | Prisma.LayoutTemplateDefaultArgs<ExtArgs>
   booths?: boolean | Prisma.ClientLayout$boothsArgs<ExtArgs>
   sessions?: boolean | Prisma.ClientLayout$sessionsArgs<ExtArgs>
@@ -984,33 +806,28 @@ export type ClientLayoutSelect<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type ClientLayoutSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  accountId?: boolean
   templateId?: boolean
   name?: boolean
   price?: boolean
   isActive?: boolean
   customOverlayUrl?: boolean
   customElements?: boolean
-  account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   template?: boolean | Prisma.LayoutTemplateDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["clientLayout"]>
 
 export type ClientLayoutSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  accountId?: boolean
   templateId?: boolean
   name?: boolean
   price?: boolean
   isActive?: boolean
   customOverlayUrl?: boolean
   customElements?: boolean
-  account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   template?: boolean | Prisma.LayoutTemplateDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["clientLayout"]>
 
 export type ClientLayoutSelectScalar = {
   id?: boolean
-  accountId?: boolean
   templateId?: boolean
   name?: boolean
   price?: boolean
@@ -1019,34 +836,29 @@ export type ClientLayoutSelectScalar = {
   customElements?: boolean
 }
 
-export type ClientLayoutOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "accountId" | "templateId" | "name" | "price" | "isActive" | "customOverlayUrl" | "customElements", ExtArgs["result"]["clientLayout"]>
+export type ClientLayoutOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "templateId" | "name" | "price" | "isActive" | "customOverlayUrl" | "customElements", ExtArgs["result"]["clientLayout"]>
 export type ClientLayoutInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   template?: boolean | Prisma.LayoutTemplateDefaultArgs<ExtArgs>
   booths?: boolean | Prisma.ClientLayout$boothsArgs<ExtArgs>
   sessions?: boolean | Prisma.ClientLayout$sessionsArgs<ExtArgs>
   _count?: boolean | Prisma.ClientLayoutCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ClientLayoutIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   template?: boolean | Prisma.LayoutTemplateDefaultArgs<ExtArgs>
 }
 export type ClientLayoutIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  account?: boolean | Prisma.AccountDefaultArgs<ExtArgs>
   template?: boolean | Prisma.LayoutTemplateDefaultArgs<ExtArgs>
 }
 
 export type $ClientLayoutPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ClientLayout"
   objects: {
-    account: Prisma.$AccountPayload<ExtArgs>
     template: Prisma.$LayoutTemplatePayload<ExtArgs>
     booths: Prisma.$BoothPayload<ExtArgs>[]
     sessions: Prisma.$SessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    accountId: string
     templateId: string
     name: string
     price: number
@@ -1447,7 +1259,6 @@ readonly fields: ClientLayoutFieldRefs;
  */
 export interface Prisma__ClientLayoutClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  account<T extends Prisma.AccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AccountDefaultArgs<ExtArgs>>): Prisma.Prisma__AccountClient<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   template<T extends Prisma.LayoutTemplateDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LayoutTemplateDefaultArgs<ExtArgs>>): Prisma.Prisma__LayoutTemplateClient<runtime.Types.Result.GetResult<Prisma.$LayoutTemplatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   booths<T extends Prisma.ClientLayout$boothsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClientLayout$boothsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BoothPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sessions<T extends Prisma.ClientLayout$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClientLayout$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1481,7 +1292,6 @@ export interface Prisma__ClientLayoutClient<T, Null = never, ExtArgs extends run
  */
 export interface ClientLayoutFieldRefs {
   readonly id: Prisma.FieldRef<"ClientLayout", 'String'>
-  readonly accountId: Prisma.FieldRef<"ClientLayout", 'String'>
   readonly templateId: Prisma.FieldRef<"ClientLayout", 'String'>
   readonly name: Prisma.FieldRef<"ClientLayout", 'String'>
   readonly price: Prisma.FieldRef<"ClientLayout", 'Int'>

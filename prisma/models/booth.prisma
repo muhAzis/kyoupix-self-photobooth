@@ -6,32 +6,44 @@ enum BoothLicenseType {
 enum BoothStatus {
   ONLINE
   OFFLINE
+  UNPAIRED
   MAINTENANCE
 }
 
 model Booth {
-  id               String            @id @default(cuid())
-  pairCode         String?           @unique
+  id String @id @default(cuid())
+
+  // Pairing & Konektivitas Hardware Kios
+  pairCode         String?   @unique
   pairCodeExpiry   DateTime?
-  isPaired         Boolean           @default(false)
+  isPaired         Boolean   @default(false)
   pairedAt         DateTime?
   pairedDeviceInfo String?
-  // 
-  name             String?
-  location         String?
-  licenseType      BoothLicenseType? @default(LITE)
-  status           BoothStatus       @default(OFFLINE)
-  // 
-  sessionSequence  Int               @default(0)
   lastPingAt       DateTime?
-  //
-  accountId        String?
-  account          Account?          @relation(fields: [accountId], references: [id])
-  // 
-  clientLayouts    ClientLayout[]
-  // 
-  sessions         Session[]
-  // 
-  createdAt        DateTime          @default(now())
-  updatedAt        DateTime          @updatedAt
+
+  // Identitas & Konfigurasi Unit Kios
+  name        String? // Misal: "Kyoupix Booth Alpha"
+  location    String? // Misal: "Lantai 2 Lobby Timur"
+  licenseType BoothLicenseType @default(LITE)
+  status      BoothStatus      @default(OFFLINE)
+
+  // Nomor Urut Sesi Foto Booth
+  sessionSequence Int @default(0)
+
+  // Relasi Kepemilikan Tenant (Asumsi menggunakan model User/Account)
+  tenantId String // Atau accountId sesuai nama model Anda
+  tenant   User   @relation("TenantBooths", fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Relasi Konten & Transaksi Sesi
+  clientLayouts ClientLayout[]
+  sessions      Session[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  deletedBy String?
+
+  @@index([tenantId])
+  @@index([status])
+  @@index([licenseType])
 }

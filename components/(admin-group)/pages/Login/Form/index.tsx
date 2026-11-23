@@ -32,7 +32,7 @@ const LoginForm = () => {
         email: data.email,
         password: data.password,
         redirect: false,
-        callbackUrl: '/dashboard',
+        callbackUrl: '/admin',
       });
 
       return res;
@@ -51,7 +51,7 @@ const LoginForm = () => {
           description: "Login successful",
           priority: "low"
         });
-        window.location.href = '/dashboard';
+        window.location.href = '/admin';
       }
     },
     onError: (error) => {
