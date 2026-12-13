@@ -16,6 +16,7 @@ const AdminSectionLayout = ({ section }: T_AdminSectionLayout) => {
           {role?.replaceAll("_", " ")} / {group?.label}
         </p>
         <h1 className="text-4xl font-bold text-foreground">{title}</h1>
+        <h3 className="text-muted-foreground">{description}</h3>
       </div>
       {/* <div className="flex gap-4 items-center">
         <IconBlock icon={group?.icon?? "LuWallet"} className="admin-gradient" size={28} />

@@ -9,11 +9,12 @@ type T_FilterSearch = {
   placeholder?: string;
   defaultValue?: string;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  className?: string;
 }
 
-export const FilterSearch = ({ name, placeholder, defaultValue, onChange }: T_FilterSearch) => {
+export const FilterSearch = ({ name, placeholder, defaultValue, onChange, className }: T_FilterSearch) => {
   return (
-    <InputGroup className={cn("h-12 w-sm px-1 gap-2 bg-card shadow rounded-full")}>
+    <InputGroup className={cn("h-12 w-sm px-1 gap-2 bg-card shadow rounded-full", className)}>
       <InputGroupAddon className="w-fit! h-fit!" align="inline-start">
         <Icon
           icon="LuSearch"
@@ -40,11 +41,12 @@ type T_FilterSelect = {
     label: string;
     value: string | null;
   }[];
+  className?: string;
 }
 
-export const FilterSelect = ({ name, placeholder, defaultValue, onChange, options }: T_FilterSelect) => {
+export const FilterSelect = ({ name, placeholder, defaultValue, onChange, options, className }: T_FilterSelect) => {
   const [value, setValue] = useState<string | null | undefined>(defaultValue);
-  
+
   return (
     <Select
       items={options}
@@ -56,7 +58,7 @@ export const FilterSelect = ({ name, placeholder, defaultValue, onChange, option
         onChange?.(e);
       }}
     >
-      <SelectTrigger className="w-fit min-w-48 h-12! bg-card shadow rounded-full">
+      <SelectTrigger className={cn("w-fit min-w-48 h-12! bg-card shadow rounded-full", className)}>
         <SelectValue placeholder={placeholder ?? "Select Option"}>
           {(val) => {
             const selected = options?.find((option) => option.value === val);

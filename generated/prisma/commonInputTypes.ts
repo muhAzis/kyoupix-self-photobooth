@@ -74,6 +74,20 @@ export type EnumBoothStatusFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumBoothStatusFilter<$PrismaModel> | $Enums.BoothStatus
 }
 
+export type EnumBoothBillingTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.BoothBillingType | Prisma.EnumBoothBillingTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.BoothBillingType[] | Prisma.ListEnumBoothBillingTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BoothBillingType[] | Prisma.ListEnumBoothBillingTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBoothBillingTypeFilter<$PrismaModel> | $Enums.BoothBillingType
+}
+
+export type EnumBoothPricingModeFilter<$PrismaModel = never> = {
+  equals?: $Enums.BoothPricingMode | Prisma.EnumBoothPricingModeFieldRefInput<$PrismaModel>
+  in?: $Enums.BoothPricingMode[] | Prisma.ListEnumBoothPricingModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BoothPricingMode[] | Prisma.ListEnumBoothPricingModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBoothPricingModeFilter<$PrismaModel> | $Enums.BoothPricingMode
+}
+
 export type IntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
@@ -177,6 +191,26 @@ export type EnumBoothStatusWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumBoothStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumBoothStatusFilter<$PrismaModel>
+}
+
+export type EnumBoothBillingTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BoothBillingType | Prisma.EnumBoothBillingTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.BoothBillingType[] | Prisma.ListEnumBoothBillingTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BoothBillingType[] | Prisma.ListEnumBoothBillingTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBoothBillingTypeWithAggregatesFilter<$PrismaModel> | $Enums.BoothBillingType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBoothBillingTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBoothBillingTypeFilter<$PrismaModel>
+}
+
+export type EnumBoothPricingModeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BoothPricingMode | Prisma.EnumBoothPricingModeFieldRefInput<$PrismaModel>
+  in?: $Enums.BoothPricingMode[] | Prisma.ListEnumBoothPricingModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BoothPricingMode[] | Prisma.ListEnumBoothPricingModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBoothPricingModeWithAggregatesFilter<$PrismaModel> | $Enums.BoothPricingMode
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBoothPricingModeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBoothPricingModeFilter<$PrismaModel>
 }
 
 export type IntWithAggregatesFilter<$PrismaModel = never> = {
@@ -413,6 +447,20 @@ export type NestedEnumBoothStatusFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumBoothStatusFilter<$PrismaModel> | $Enums.BoothStatus
 }
 
+export type NestedEnumBoothBillingTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.BoothBillingType | Prisma.EnumBoothBillingTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.BoothBillingType[] | Prisma.ListEnumBoothBillingTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BoothBillingType[] | Prisma.ListEnumBoothBillingTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBoothBillingTypeFilter<$PrismaModel> | $Enums.BoothBillingType
+}
+
+export type NestedEnumBoothPricingModeFilter<$PrismaModel = never> = {
+  equals?: $Enums.BoothPricingMode | Prisma.EnumBoothPricingModeFieldRefInput<$PrismaModel>
+  in?: $Enums.BoothPricingMode[] | Prisma.ListEnumBoothPricingModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BoothPricingMode[] | Prisma.ListEnumBoothPricingModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBoothPricingModeFilter<$PrismaModel> | $Enums.BoothPricingMode
+}
+
 export type NestedIntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
@@ -520,6 +568,26 @@ export type NestedEnumBoothStatusWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumBoothStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumBoothStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumBoothBillingTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BoothBillingType | Prisma.EnumBoothBillingTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.BoothBillingType[] | Prisma.ListEnumBoothBillingTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BoothBillingType[] | Prisma.ListEnumBoothBillingTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBoothBillingTypeWithAggregatesFilter<$PrismaModel> | $Enums.BoothBillingType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBoothBillingTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBoothBillingTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumBoothPricingModeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BoothPricingMode | Prisma.EnumBoothPricingModeFieldRefInput<$PrismaModel>
+  in?: $Enums.BoothPricingMode[] | Prisma.ListEnumBoothPricingModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BoothPricingMode[] | Prisma.ListEnumBoothPricingModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBoothPricingModeWithAggregatesFilter<$PrismaModel> | $Enums.BoothPricingMode
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBoothPricingModeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBoothPricingModeFilter<$PrismaModel>
 }
 
 export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {

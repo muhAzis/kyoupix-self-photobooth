@@ -20,16 +20,16 @@ export const authOptions: NextAuthOptions = {
         where: {
           email: credentials?.email
         }
-      })
-
+      });
+      
       if (!user) {
         throw new Error("Invalid email or password");
       };
-
+      
       if (!user.isPasswordSet || !user.passwordHash) {
         throw new Error("User not activated. Please check your email to activate your account.");
       };
-
+      
       const passwordMatch = await bcrypt.compare(
         credentials?.password || "",
         user.passwordHash

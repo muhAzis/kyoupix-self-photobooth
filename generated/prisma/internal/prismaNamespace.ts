@@ -917,6 +917,10 @@ export const BoothScalarFieldEnum = {
   location: 'location',
   licenseType: 'licenseType',
   status: 'status',
+  billingType: 'billingType',
+  licenseExpiresAt: 'licenseExpiresAt',
+  billingNotes: 'billingNotes',
+  pricingMode: 'pricingMode',
   sessionSequence: 'sessionSequence',
   tenantId: 'tenantId',
   createdAt: 'createdAt',
@@ -1112,6 +1116,34 @@ export type EnumBoothStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
  * Reference to a field of type 'BoothStatus[]'
  */
 export type ListEnumBoothStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BoothStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BoothBillingType'
+ */
+export type EnumBoothBillingTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BoothBillingType'>
+    
+
+
+/**
+ * Reference to a field of type 'BoothBillingType[]'
+ */
+export type ListEnumBoothBillingTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BoothBillingType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BoothPricingMode'
+ */
+export type EnumBoothPricingModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BoothPricingMode'>
+    
+
+
+/**
+ * Reference to a field of type 'BoothPricingMode[]'
+ */
+export type ListEnumBoothPricingModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BoothPricingMode[]'>
     
 
 

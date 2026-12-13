@@ -1,4 +1,5 @@
 import TeamAccess from "@/components/(admin-group)/pages/admin/business-settings/TeamAccess.page";
+import AllKioskUnits from "@/components/(admin-group)/pages/superadmin/hardware-fleet-regs/AllKioskUnits.page";
 import AllTenants from "@/components/(admin-group)/pages/superadmin/tenant-operations/AllTenants.page";
 import OnboardingProvisioning from "@/components/(admin-group)/pages/superadmin/tenant-operations/OnboardingProvisioning.page";
 import { T_IconList } from "@/components/core/Icon";
@@ -59,7 +60,7 @@ const MENUS = [
     { slug: "billing", title: "Subscription & Billing", description: "Plans, invoices and renewals.", badge: null, component: null },
   ] },
   { label: "Hardware & Fleet Registry", icon: "LuCpu", items: [
-    { slug: "kiosk-units", title: "All Kiosk Units", description: "Registered kiosk hardware across tenants.", badge: null, component: null },
+    { slug: "kiosk-units", title: "All Kiosk Units", description: "Global inventory of registered photobooth units, license tiers, and hardware pairing status across all tenants.", badge: null, component: <AllKioskUnits /> },
     { slug: "pairing-terminal", title: "Pairing Terminal", description: "Issue and revoke kiosk pairing codes.", badge: null, component: null },
     { slug: "device-health", title: "Printer & Device Health", description: "Paper, ink and device diagnostics.", badge: { label: "Low", tone: "warning" }, component: null },
   ] },

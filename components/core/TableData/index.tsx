@@ -34,18 +34,20 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 export type T_Filter =
   | {
-      name: string;
-      type: "search";
-      defaultValue?: string;
-      placeholder?: string;
-    }
+    name: string;
+    type: "search";
+    defaultValue?: string;
+    placeholder?: string;
+    className?: string;
+  }
   | {
-      name: string;
-      type: "select";
-      defaultValue?: string | null;
-      placeholder?: string;
-      options?: { label: string; value: string | null }[];
-    };
+    name: string;
+    type: "select";
+    defaultValue?: string | null;
+    placeholder?: string;
+    options?: { label: string; value: string | null }[];
+    className?: string;
+  };
 
 export interface T_FetcherParams {
   page: number;
@@ -94,7 +96,7 @@ export default function TableData<T extends Record<string, any>>({
   const [rowsPerPage, setRowsPerPage] = useState<"10" | "25" | "50" | "100">(defaultRowsPerPage);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [activeFilters, setActiveFilters] = useState<Record<string, any>>({});
-  
+
   const [isPending, startTransition] = useTransition();
 
   // 1. Integrasi TanStack Query useQuery
@@ -108,14 +110,14 @@ export default function TableData<T extends Record<string, any>>({
           search: searchQuery,
           filters: activeFilters,
         });
-  
+
         if (res.data.length > 0 && labels.length === 0) {
           setLabels(Object.keys(res.data[0]));
         }
-        
+
         return res;
       } catch (error) {
-        console.error({error});
+        console.error({ error });
         throw new Error(`${name} Table Data Error: ${error}`);
       }
     },
@@ -145,21 +147,21 @@ export default function TableData<T extends Record<string, any>>({
   // Kalkulasi data numbering
   const dataRender = numbering
     ? dataList.map((data, idx) => ({
-        no: (
-          <span className="w-full text-center">
-            {(page - 1) * Number(rowsPerPage) + (idx + 1)}
-          </span>
-        ),
-        ...data,
-      }))
+      no: (
+        <span className="w-full text-center">
+          {(page - 1) * Number(rowsPerPage) + (idx + 1)}
+        </span>
+      ),
+      ...data,
+    }))
     : dataList;
-  
+
   // if (dataRender?.length === 0 && !isLoading) return (
   //   <p className="admin-soft-gradient w-full my-10 py-10 text-center text-xl text-muted-foreground font-semibold rounded-3xl border border-border shadow-soft">
   //     Data is empty
   //   </p>
   // );
-  
+
   // if (dataRender?.length === 0 && isLoading) return (
   //   <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-soft">
   //     <Table>
@@ -172,7 +174,7 @@ export default function TableData<T extends Record<string, any>>({
   //           ))}
   //         </TableRow>
   //       </TableHeader>
-        
+
   //       <TableBody>
   //         {Array.from({ length: 5 }).map((_, idx) => (
   //           <TableRow key={`table-data-body-${idx}`}>
@@ -192,11 +194,13 @@ export default function TableData<T extends Record<string, any>>({
     <div className="flex flex-col max-w-full gap-4">
       {/* HEADER & FILTERS */}
       <div className="flex flex-wrap w-full gap-4 items-center justify-between">
-        <div>
-          {title ? <p className="text-xl font-bold">{title}</p> : null}
-          {description ? <p className="text-muted-foreground text-sm">{description}</p> : null}
-        </div>
-        <div className="flex flex-wrap w-fit gap-4 items-center">
+        {title || description
+        ? <div>
+            {title ? <p className="text-xl font-bold">{title}</p> : null}
+            {description ? <p className="text-muted-foreground text-sm">{description}</p> : null}
+          </div>
+        : null}
+        <div className="flex flex-wrap flex-1 gap-4 items-center justify-end">
           {filters.map((filter, idx) => {
             if (filter.type === "search") {
               return (
@@ -206,6 +210,7 @@ export default function TableData<T extends Record<string, any>>({
                   defaultValue={filter.defaultValue}
                   placeholder={filter.placeholder}
                   onChange={(e: any) => handleSearchChange(e.target.value)}
+                  className={filter.className}
                 />
               );
             }
@@ -218,6 +223,7 @@ export default function TableData<T extends Record<string, any>>({
                   placeholder={filter.placeholder}
                   options={filter.options ?? []}
                   onChange={(val: any) => handleFilterChange(filter.name, val)}
+                  className={filter.className}
                 />
               );
             }
@@ -235,7 +241,7 @@ export default function TableData<T extends Record<string, any>>({
           <TableHeader>
             <TableRow className="bg-muted/50">
               {numbering
-              ? <TableHead
+                ? <TableHead
                   key={`th-numbering`}
                   className={cn(
                     "p-4 text-muted-foreground font-semibold",
@@ -245,7 +251,7 @@ export default function TableData<T extends Record<string, any>>({
                 >
                   No
                 </TableHead>
-              : null}
+                : null}
               {(labels.length > 0 ? labels : defaultLabels).map((label, idx) => (
                 <TableHead
                   key={`th-${label}-${idx}`}
@@ -262,7 +268,7 @@ export default function TableData<T extends Record<string, any>>({
           </TableHeader>
           <TableBody>
             {dataRender.length > 0
-            ? dataRender.map((row, rowIdx) => (
+              ? dataRender.map((row, rowIdx) => (
                 <TableRow key={`row-${rowIdx}`} className="border-border/50 hover:bg-muted/30">
                   {Object.values(row).map((val: any, colIdx) => (
                     <TableCell
@@ -274,7 +280,7 @@ export default function TableData<T extends Record<string, any>>({
                   ))}
                 </TableRow>
               ))
-            : <TableRow key={`row-data-empty`} className="border-border/50 hover:bg-muted/30">
+              : <TableRow key={`row-data-empty`} className="border-border/50 hover:bg-muted/30">
                 <TableCell
                   key={`col-data-empty`}
                   colSpan={(labels.length > 0 ? labels.length : defaultLabels.length) + (numbering ? 1 : 0)}
