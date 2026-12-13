@@ -46,6 +46,10 @@ export type BoothMinAggregateOutputType = {
   location: string | null
   licenseType: $Enums.BoothLicenseType | null
   status: $Enums.BoothStatus | null
+  billingType: $Enums.BoothBillingType | null
+  licenseExpiresAt: Date | null
+  billingNotes: string | null
+  pricingMode: $Enums.BoothPricingMode | null
   sessionSequence: number | null
   tenantId: string | null
   createdAt: Date | null
@@ -66,6 +70,10 @@ export type BoothMaxAggregateOutputType = {
   location: string | null
   licenseType: $Enums.BoothLicenseType | null
   status: $Enums.BoothStatus | null
+  billingType: $Enums.BoothBillingType | null
+  licenseExpiresAt: Date | null
+  billingNotes: string | null
+  pricingMode: $Enums.BoothPricingMode | null
   sessionSequence: number | null
   tenantId: string | null
   createdAt: Date | null
@@ -86,6 +94,10 @@ export type BoothCountAggregateOutputType = {
   location: number
   licenseType: number
   status: number
+  billingType: number
+  licenseExpiresAt: number
+  billingNotes: number
+  pricingMode: number
   sessionSequence: number
   tenantId: number
   createdAt: number
@@ -116,6 +128,10 @@ export type BoothMinAggregateInputType = {
   location?: true
   licenseType?: true
   status?: true
+  billingType?: true
+  licenseExpiresAt?: true
+  billingNotes?: true
+  pricingMode?: true
   sessionSequence?: true
   tenantId?: true
   createdAt?: true
@@ -136,6 +152,10 @@ export type BoothMaxAggregateInputType = {
   location?: true
   licenseType?: true
   status?: true
+  billingType?: true
+  licenseExpiresAt?: true
+  billingNotes?: true
+  pricingMode?: true
   sessionSequence?: true
   tenantId?: true
   createdAt?: true
@@ -156,6 +176,10 @@ export type BoothCountAggregateInputType = {
   location?: true
   licenseType?: true
   status?: true
+  billingType?: true
+  licenseExpiresAt?: true
+  billingNotes?: true
+  pricingMode?: true
   sessionSequence?: true
   tenantId?: true
   createdAt?: true
@@ -263,6 +287,10 @@ export type BoothGroupByOutputType = {
   location: string | null
   licenseType: $Enums.BoothLicenseType
   status: $Enums.BoothStatus
+  billingType: $Enums.BoothBillingType
+  licenseExpiresAt: Date | null
+  billingNotes: string | null
+  pricingMode: $Enums.BoothPricingMode
   sessionSequence: number
   tenantId: string
   createdAt: Date
@@ -306,6 +334,10 @@ export type BoothWhereInput = {
   location?: Prisma.StringNullableFilter<"Booth"> | string | null
   licenseType?: Prisma.EnumBoothLicenseTypeFilter<"Booth"> | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFilter<"Booth"> | $Enums.BoothStatus
+  billingType?: Prisma.EnumBoothBillingTypeFilter<"Booth"> | $Enums.BoothBillingType
+  licenseExpiresAt?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
+  billingNotes?: Prisma.StringNullableFilter<"Booth"> | string | null
+  pricingMode?: Prisma.EnumBoothPricingModeFilter<"Booth"> | $Enums.BoothPricingMode
   sessionSequence?: Prisma.IntFilter<"Booth"> | number
   tenantId?: Prisma.StringFilter<"Booth"> | string
   createdAt?: Prisma.DateTimeFilter<"Booth"> | Date | string
@@ -329,6 +361,10 @@ export type BoothOrderByWithRelationInput = {
   location?: Prisma.SortOrderInput | Prisma.SortOrder
   licenseType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  billingType?: Prisma.SortOrder
+  licenseExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  billingNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  pricingMode?: Prisma.SortOrder
   sessionSequence?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -355,6 +391,10 @@ export type BoothWhereUniqueInput = Prisma.AtLeast<{
   location?: Prisma.StringNullableFilter<"Booth"> | string | null
   licenseType?: Prisma.EnumBoothLicenseTypeFilter<"Booth"> | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFilter<"Booth"> | $Enums.BoothStatus
+  billingType?: Prisma.EnumBoothBillingTypeFilter<"Booth"> | $Enums.BoothBillingType
+  licenseExpiresAt?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
+  billingNotes?: Prisma.StringNullableFilter<"Booth"> | string | null
+  pricingMode?: Prisma.EnumBoothPricingModeFilter<"Booth"> | $Enums.BoothPricingMode
   sessionSequence?: Prisma.IntFilter<"Booth"> | number
   tenantId?: Prisma.StringFilter<"Booth"> | string
   createdAt?: Prisma.DateTimeFilter<"Booth"> | Date | string
@@ -378,6 +418,10 @@ export type BoothOrderByWithAggregationInput = {
   location?: Prisma.SortOrderInput | Prisma.SortOrder
   licenseType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  billingType?: Prisma.SortOrder
+  licenseExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  billingNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  pricingMode?: Prisma.SortOrder
   sessionSequence?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -406,6 +450,10 @@ export type BoothScalarWhereWithAggregatesInput = {
   location?: Prisma.StringNullableWithAggregatesFilter<"Booth"> | string | null
   licenseType?: Prisma.EnumBoothLicenseTypeWithAggregatesFilter<"Booth"> | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusWithAggregatesFilter<"Booth"> | $Enums.BoothStatus
+  billingType?: Prisma.EnumBoothBillingTypeWithAggregatesFilter<"Booth"> | $Enums.BoothBillingType
+  licenseExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Booth"> | Date | string | null
+  billingNotes?: Prisma.StringNullableWithAggregatesFilter<"Booth"> | string | null
+  pricingMode?: Prisma.EnumBoothPricingModeWithAggregatesFilter<"Booth"> | $Enums.BoothPricingMode
   sessionSequence?: Prisma.IntWithAggregatesFilter<"Booth"> | number
   tenantId?: Prisma.StringWithAggregatesFilter<"Booth"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Booth"> | Date | string
@@ -426,6 +474,10 @@ export type BoothCreateInput = {
   location?: string | null
   licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
+  billingType?: $Enums.BoothBillingType
+  licenseExpiresAt?: Date | string | null
+  billingNotes?: string | null
+  pricingMode?: $Enums.BoothPricingMode
   sessionSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -448,6 +500,10 @@ export type BoothUncheckedCreateInput = {
   location?: string | null
   licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
+  billingType?: $Enums.BoothBillingType
+  licenseExpiresAt?: Date | string | null
+  billingNotes?: string | null
+  pricingMode?: $Enums.BoothPricingMode
   sessionSequence?: number
   tenantId: string
   createdAt?: Date | string
@@ -470,6 +526,10 @@ export type BoothUpdateInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
+  billingType?: Prisma.EnumBoothBillingTypeFieldUpdateOperationsInput | $Enums.BoothBillingType
+  licenseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingMode?: Prisma.EnumBoothPricingModeFieldUpdateOperationsInput | $Enums.BoothPricingMode
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -492,6 +552,10 @@ export type BoothUncheckedUpdateInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
+  billingType?: Prisma.EnumBoothBillingTypeFieldUpdateOperationsInput | $Enums.BoothBillingType
+  licenseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingMode?: Prisma.EnumBoothPricingModeFieldUpdateOperationsInput | $Enums.BoothPricingMode
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -514,6 +578,10 @@ export type BoothCreateManyInput = {
   location?: string | null
   licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
+  billingType?: $Enums.BoothBillingType
+  licenseExpiresAt?: Date | string | null
+  billingNotes?: string | null
+  pricingMode?: $Enums.BoothPricingMode
   sessionSequence?: number
   tenantId: string
   createdAt?: Date | string
@@ -534,6 +602,10 @@ export type BoothUpdateManyMutationInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
+  billingType?: Prisma.EnumBoothBillingTypeFieldUpdateOperationsInput | $Enums.BoothBillingType
+  licenseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingMode?: Prisma.EnumBoothPricingModeFieldUpdateOperationsInput | $Enums.BoothPricingMode
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -553,6 +625,10 @@ export type BoothUncheckedUpdateManyInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
+  billingType?: Prisma.EnumBoothBillingTypeFieldUpdateOperationsInput | $Enums.BoothBillingType
+  licenseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingMode?: Prisma.EnumBoothPricingModeFieldUpdateOperationsInput | $Enums.BoothPricingMode
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -573,6 +649,10 @@ export type BoothCountOrderByAggregateInput = {
   location?: Prisma.SortOrder
   licenseType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  billingType?: Prisma.SortOrder
+  licenseExpiresAt?: Prisma.SortOrder
+  billingNotes?: Prisma.SortOrder
+  pricingMode?: Prisma.SortOrder
   sessionSequence?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -597,6 +677,10 @@ export type BoothMaxOrderByAggregateInput = {
   location?: Prisma.SortOrder
   licenseType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  billingType?: Prisma.SortOrder
+  licenseExpiresAt?: Prisma.SortOrder
+  billingNotes?: Prisma.SortOrder
+  pricingMode?: Prisma.SortOrder
   sessionSequence?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -617,6 +701,10 @@ export type BoothMinOrderByAggregateInput = {
   location?: Prisma.SortOrder
   licenseType?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  billingType?: Prisma.SortOrder
+  licenseExpiresAt?: Prisma.SortOrder
+  billingNotes?: Prisma.SortOrder
+  pricingMode?: Prisma.SortOrder
   sessionSequence?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -666,6 +754,14 @@ export type EnumBoothLicenseTypeFieldUpdateOperationsInput = {
 
 export type EnumBoothStatusFieldUpdateOperationsInput = {
   set?: $Enums.BoothStatus
+}
+
+export type EnumBoothBillingTypeFieldUpdateOperationsInput = {
+  set?: $Enums.BoothBillingType
+}
+
+export type EnumBoothPricingModeFieldUpdateOperationsInput = {
+  set?: $Enums.BoothPricingMode
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -786,6 +882,10 @@ export type BoothCreateWithoutClientLayoutsInput = {
   location?: string | null
   licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
+  billingType?: $Enums.BoothBillingType
+  licenseExpiresAt?: Date | string | null
+  billingNotes?: string | null
+  pricingMode?: $Enums.BoothPricingMode
   sessionSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -807,6 +907,10 @@ export type BoothUncheckedCreateWithoutClientLayoutsInput = {
   location?: string | null
   licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
+  billingType?: $Enums.BoothBillingType
+  licenseExpiresAt?: Date | string | null
+  billingNotes?: string | null
+  pricingMode?: $Enums.BoothPricingMode
   sessionSequence?: number
   tenantId: string
   createdAt?: Date | string
@@ -852,6 +956,10 @@ export type BoothScalarWhereInput = {
   location?: Prisma.StringNullableFilter<"Booth"> | string | null
   licenseType?: Prisma.EnumBoothLicenseTypeFilter<"Booth"> | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFilter<"Booth"> | $Enums.BoothStatus
+  billingType?: Prisma.EnumBoothBillingTypeFilter<"Booth"> | $Enums.BoothBillingType
+  licenseExpiresAt?: Prisma.DateTimeNullableFilter<"Booth"> | Date | string | null
+  billingNotes?: Prisma.StringNullableFilter<"Booth"> | string | null
+  pricingMode?: Prisma.EnumBoothPricingModeFilter<"Booth"> | $Enums.BoothPricingMode
   sessionSequence?: Prisma.IntFilter<"Booth"> | number
   tenantId?: Prisma.StringFilter<"Booth"> | string
   createdAt?: Prisma.DateTimeFilter<"Booth"> | Date | string
@@ -872,6 +980,10 @@ export type BoothCreateWithoutSessionsInput = {
   location?: string | null
   licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
+  billingType?: $Enums.BoothBillingType
+  licenseExpiresAt?: Date | string | null
+  billingNotes?: string | null
+  pricingMode?: $Enums.BoothPricingMode
   sessionSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -893,6 +1005,10 @@ export type BoothUncheckedCreateWithoutSessionsInput = {
   location?: string | null
   licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
+  billingType?: $Enums.BoothBillingType
+  licenseExpiresAt?: Date | string | null
+  billingNotes?: string | null
+  pricingMode?: $Enums.BoothPricingMode
   sessionSequence?: number
   tenantId: string
   createdAt?: Date | string
@@ -930,6 +1046,10 @@ export type BoothUpdateWithoutSessionsInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
+  billingType?: Prisma.EnumBoothBillingTypeFieldUpdateOperationsInput | $Enums.BoothBillingType
+  licenseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingMode?: Prisma.EnumBoothPricingModeFieldUpdateOperationsInput | $Enums.BoothPricingMode
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -951,6 +1071,10 @@ export type BoothUncheckedUpdateWithoutSessionsInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
+  billingType?: Prisma.EnumBoothBillingTypeFieldUpdateOperationsInput | $Enums.BoothBillingType
+  licenseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingMode?: Prisma.EnumBoothPricingModeFieldUpdateOperationsInput | $Enums.BoothPricingMode
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -972,6 +1096,10 @@ export type BoothCreateWithoutTenantInput = {
   location?: string | null
   licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
+  billingType?: $Enums.BoothBillingType
+  licenseExpiresAt?: Date | string | null
+  billingNotes?: string | null
+  pricingMode?: $Enums.BoothPricingMode
   sessionSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -993,6 +1121,10 @@ export type BoothUncheckedCreateWithoutTenantInput = {
   location?: string | null
   licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
+  billingType?: $Enums.BoothBillingType
+  licenseExpiresAt?: Date | string | null
+  billingNotes?: string | null
+  pricingMode?: $Enums.BoothPricingMode
   sessionSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1040,6 +1172,10 @@ export type BoothUpdateWithoutClientLayoutsInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
+  billingType?: Prisma.EnumBoothBillingTypeFieldUpdateOperationsInput | $Enums.BoothBillingType
+  licenseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingMode?: Prisma.EnumBoothPricingModeFieldUpdateOperationsInput | $Enums.BoothPricingMode
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1061,6 +1197,10 @@ export type BoothUncheckedUpdateWithoutClientLayoutsInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
+  billingType?: Prisma.EnumBoothBillingTypeFieldUpdateOperationsInput | $Enums.BoothBillingType
+  licenseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingMode?: Prisma.EnumBoothPricingModeFieldUpdateOperationsInput | $Enums.BoothPricingMode
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1082,6 +1222,10 @@ export type BoothUncheckedUpdateManyWithoutClientLayoutsInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
+  billingType?: Prisma.EnumBoothBillingTypeFieldUpdateOperationsInput | $Enums.BoothBillingType
+  licenseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingMode?: Prisma.EnumBoothPricingModeFieldUpdateOperationsInput | $Enums.BoothPricingMode
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1102,6 +1246,10 @@ export type BoothCreateManyTenantInput = {
   location?: string | null
   licenseType?: $Enums.BoothLicenseType
   status?: $Enums.BoothStatus
+  billingType?: $Enums.BoothBillingType
+  licenseExpiresAt?: Date | string | null
+  billingNotes?: string | null
+  pricingMode?: $Enums.BoothPricingMode
   sessionSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1121,6 +1269,10 @@ export type BoothUpdateWithoutTenantInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
+  billingType?: Prisma.EnumBoothBillingTypeFieldUpdateOperationsInput | $Enums.BoothBillingType
+  licenseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingMode?: Prisma.EnumBoothPricingModeFieldUpdateOperationsInput | $Enums.BoothPricingMode
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1142,6 +1294,10 @@ export type BoothUncheckedUpdateWithoutTenantInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
+  billingType?: Prisma.EnumBoothBillingTypeFieldUpdateOperationsInput | $Enums.BoothBillingType
+  licenseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingMode?: Prisma.EnumBoothPricingModeFieldUpdateOperationsInput | $Enums.BoothPricingMode
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1163,6 +1319,10 @@ export type BoothUncheckedUpdateManyWithoutTenantInput = {
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenseType?: Prisma.EnumBoothLicenseTypeFieldUpdateOperationsInput | $Enums.BoothLicenseType
   status?: Prisma.EnumBoothStatusFieldUpdateOperationsInput | $Enums.BoothStatus
+  billingType?: Prisma.EnumBoothBillingTypeFieldUpdateOperationsInput | $Enums.BoothBillingType
+  licenseExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  billingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingMode?: Prisma.EnumBoothPricingModeFieldUpdateOperationsInput | $Enums.BoothPricingMode
   sessionSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1222,6 +1382,10 @@ export type BoothSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   location?: boolean
   licenseType?: boolean
   status?: boolean
+  billingType?: boolean
+  licenseExpiresAt?: boolean
+  billingNotes?: boolean
+  pricingMode?: boolean
   sessionSequence?: boolean
   tenantId?: boolean
   createdAt?: boolean
@@ -1246,6 +1410,10 @@ export type BoothSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   location?: boolean
   licenseType?: boolean
   status?: boolean
+  billingType?: boolean
+  licenseExpiresAt?: boolean
+  billingNotes?: boolean
+  pricingMode?: boolean
   sessionSequence?: boolean
   tenantId?: boolean
   createdAt?: boolean
@@ -1267,6 +1435,10 @@ export type BoothSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   location?: boolean
   licenseType?: boolean
   status?: boolean
+  billingType?: boolean
+  licenseExpiresAt?: boolean
+  billingNotes?: boolean
+  pricingMode?: boolean
   sessionSequence?: boolean
   tenantId?: boolean
   createdAt?: boolean
@@ -1288,6 +1460,10 @@ export type BoothSelectScalar = {
   location?: boolean
   licenseType?: boolean
   status?: boolean
+  billingType?: boolean
+  licenseExpiresAt?: boolean
+  billingNotes?: boolean
+  pricingMode?: boolean
   sessionSequence?: boolean
   tenantId?: boolean
   createdAt?: boolean
@@ -1296,7 +1472,7 @@ export type BoothSelectScalar = {
   deletedBy?: boolean
 }
 
-export type BoothOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "pairCode" | "pairCodeExpiry" | "isPaired" | "pairedAt" | "pairedDeviceInfo" | "lastPingAt" | "name" | "location" | "licenseType" | "status" | "sessionSequence" | "tenantId" | "createdAt" | "updatedAt" | "deletedAt" | "deletedBy", ExtArgs["result"]["booth"]>
+export type BoothOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "pairCode" | "pairCodeExpiry" | "isPaired" | "pairedAt" | "pairedDeviceInfo" | "lastPingAt" | "name" | "location" | "licenseType" | "status" | "billingType" | "licenseExpiresAt" | "billingNotes" | "pricingMode" | "sessionSequence" | "tenantId" | "createdAt" | "updatedAt" | "deletedAt" | "deletedBy", ExtArgs["result"]["booth"]>
 export type BoothInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   clientLayouts?: boolean | Prisma.Booth$clientLayoutsArgs<ExtArgs>
@@ -1329,6 +1505,10 @@ export type $BoothPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     location: string | null
     licenseType: $Enums.BoothLicenseType
     status: $Enums.BoothStatus
+    billingType: $Enums.BoothBillingType
+    licenseExpiresAt: Date | null
+    billingNotes: string | null
+    pricingMode: $Enums.BoothPricingMode
     sessionSequence: number
     tenantId: string
     createdAt: Date
@@ -1772,6 +1952,10 @@ export interface BoothFieldRefs {
   readonly location: Prisma.FieldRef<"Booth", 'String'>
   readonly licenseType: Prisma.FieldRef<"Booth", 'BoothLicenseType'>
   readonly status: Prisma.FieldRef<"Booth", 'BoothStatus'>
+  readonly billingType: Prisma.FieldRef<"Booth", 'BoothBillingType'>
+  readonly licenseExpiresAt: Prisma.FieldRef<"Booth", 'DateTime'>
+  readonly billingNotes: Prisma.FieldRef<"Booth", 'String'>
+  readonly pricingMode: Prisma.FieldRef<"Booth", 'BoothPricingMode'>
   readonly sessionSequence: Prisma.FieldRef<"Booth", 'Int'>
   readonly tenantId: Prisma.FieldRef<"Booth", 'String'>
   readonly createdAt: Prisma.FieldRef<"Booth", 'DateTime'>

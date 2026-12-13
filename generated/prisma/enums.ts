@@ -27,6 +27,24 @@ export const BoothStatus = {
 export type BoothStatus = (typeof BoothStatus)[keyof typeof BoothStatus]
 
 
+export const BoothBillingType = {
+  PAID: 'PAID',
+  TRIAL: 'TRIAL',
+  BONUS: 'BONUS',
+  FREE: 'FREE'
+} as const
+
+export type BoothBillingType = (typeof BoothBillingType)[keyof typeof BoothBillingType]
+
+
+export const BoothPricingMode = {
+  PAID: 'PAID',
+  FREE: 'FREE'
+} as const
+
+export type BoothPricingMode = (typeof BoothPricingMode)[keyof typeof BoothPricingMode]
+
+
 export const ImageType = {
   RAW: 'RAW',
   LAYOUT: 'LAYOUT'

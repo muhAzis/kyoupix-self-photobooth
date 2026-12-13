@@ -38,11 +38,11 @@ const LoginForm = () => {
       return res;
     },
     onSuccess: (data) => {
-      console.log(data);
+      // console.log(data);
       if (data?.error) {
         toast.add({
           type: "error",
-          description: data.error,
+          description: "Something went wrong",
           priority: "high"
         });
       } else {
@@ -55,10 +55,10 @@ const LoginForm = () => {
       }
     },
     onError: (error) => {
-      console.log(error);
+      console.error(error);
       toast.add({
         type: "error",
-        description: "Something went wrong",
+        description: `Something went wrong: ${error.message}`,
         priority: "high"
       });
     }

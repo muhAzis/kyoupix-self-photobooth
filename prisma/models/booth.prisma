@@ -10,6 +10,18 @@ enum BoothStatus {
   MAINTENANCE
 }
 
+enum BoothBillingType {
+  PAID
+  TRIAL
+  BONUS
+  FREE
+}
+
+enum BoothPricingMode {
+  PAID
+  FREE
+}
+
 model Booth {
   id String @id @default(cuid())
 
@@ -27,8 +39,14 @@ model Booth {
   licenseType BoothLicenseType @default(LITE)
   status      BoothStatus      @default(OFFLINE)
 
-  // Nomor Urut Sesi Foto Booth
-  sessionSequence Int @default(0)
+  // Atribut Penagihan B2B (Dikelola Superadmin)
+  billingType      BoothBillingType @default(PAID)
+  licenseExpiresAt DateTime?
+  billingNotes     String?
+
+  // Atribut Override Sesi B2C (Dikelola Tenant)
+  pricingMode     BoothPricingMode @default(PAID)
+  sessionSequence Int              @default(0)
 
   // Relasi Kepemilikan Tenant (Asumsi menggunakan model User/Account)
   tenantId String // Atau accountId sesuai nama model Anda
